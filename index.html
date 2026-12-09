@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Swamp Donkeys — ESSA Hockey Stats &amp; Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2f5; --surface:#ffffff; --surface2:#f4f7f9; --ink:#10222f; --muted:#5a6d7a;
+    --line:#d7e0e6; --navy:#0b2239; --blue:#0072bc;
+    --gold:#e8a317; --team-bg:#e9f4e4; --team-line:#4a7d33; --team-ink:#234d12;
+    --th-bg:#0b2239; --th-ink:#ffffff; --row-alt:#f7fafb;
+    --shadow:0 1px 3px rgba(11,34,57,.10), 0 6px 18px rgba(11,34,57,.06);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#08141f; --surface:#0f2233; --surface2:#0c1c2b; --ink:#e8f0f5; --muted:#9db2c0;
+      --line:#22394d; --navy:#0b2239; --blue:#3aa7e8;
+      --gold:#f0b62e; --team-bg:#1c3316; --team-line:#6fae52; --team-ink:#d3eec4;
+      --th-bg:#050f18; --th-ink:#e8f0f5; --row-alt:#122a3f;
+      --shadow:0 1px 3px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.45}
+  button,select,input{font:inherit;min-height:44px}
+  a{color:var(--blue)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+
+  /* ---------- header band ---------- */
+  .band{background:var(--navy);color:#fff;margin:0 -16px;padding:22px 16px 20px;border-bottom:4px solid var(--gold)}
+  .band-inner{max-width:1080px;margin:0 auto}
+  .league-line{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:#a9c6dc;margin:0 0 4px}
+  h1{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(2.1rem,6vw,3.2rem);line-height:.95;margin:0}
+  h1 .accent{color:var(--gold)}
+  .band-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.92rem;color:#d5e4ef}
+  .band-meta strong{color:#fff}
+  .band-meta a{color:#8ecdf5}
+
+  /* ---------- leader cards ---------- */
+  .leaders{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+  .leader{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;padding:14px 16px 12px;box-shadow:var(--shadow);text-align:left;cursor:pointer;width:100%;color:var(--ink)}
+  .leader:hover{border-top-color:var(--gold)}
+  .leader:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .leader .cat{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--muted);margin:0}
+  .leader .val{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:2.5rem;line-height:1;margin:4px 0 2px}
+  .leader .val small{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:.06em}
+  .leader .who{font-weight:700;font-size:1rem;margin:0;line-height:1.25}
+  .leader .detail{color:var(--muted);font-size:.86rem;margin:2px 0 0;line-height:1.35}
+  .tap-hint{font-size:.78rem;color:var(--muted);margin:6px 2px 0}
+
+  /* ---------- tier filter ---------- */
+  .tierbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 2px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+  .tierbar-label{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:1rem}
+  .tier-pills{display:flex;flex-wrap:wrap;gap:6px}
+  .tier-pills button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:7px 16px;font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.06em;font-size:1rem;cursor:pointer;min-height:44px}
+  .tier-pills button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231a00}
+  .tier-pills button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .tier-note{flex:1 1 240px;font-size:.88rem;color:var(--muted);margin:0}
+  .tier-tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:1px 6px;border-radius:999px;vertical-align:2px;margin-left:6px}
+
+  /* ---------- team card ---------- */
+  .team-card{margin:16px 0 0;background:var(--team-bg);border:1.5px solid var(--team-line);border-radius:10px;padding:16px;box-shadow:var(--shadow)}
+  .tc-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+  .tc-label{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;color:var(--team-ink);opacity:.8;margin:0}
+  .tc-record{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:2.6rem;line-height:.95;color:var(--team-ink);margin:2px 0 0}
+  .tc-record small{font-size:1rem;font-weight:600;color:var(--team-ink);opacity:.8;letter-spacing:.04em}
+  .tc-place{text-align:right;color:var(--team-ink)}
+  .tc-place b{font-family:"Barlow Condensed",sans-serif;font-size:1.9rem;font-weight:700;line-height:1;display:block}
+  .tc-place span{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+  .team-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px;border-top:1px solid var(--team-line);padding-top:12px}
+  .team-stats div{line-height:1.2}
+  .team-stats b{font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:700;color:var(--team-ink)}
+  .team-stats span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--team-ink);opacity:.75}
+  .tc-next{margin:14px 0 0;font-size:.98rem;color:var(--team-ink)}
+  .tc-next strong{font-weight:800}
+  .tc-leaders{margin-top:14px;border-top:1px solid var(--team-line);padding-top:10px}
+  .tc-leaders h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.95rem;color:var(--team-ink);margin:0 0 6px}
+  .tc-leaders ol{list-style:none;margin:0;padding:0}
+  .tc-leaders li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dotted var(--team-line);color:var(--team-ink);font-size:.95rem}
+  .tc-leaders li:first-child{border-top:none}
+  .tc-leaders .tl-name{font-weight:700}
+  .tc-leaders .tl-line{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* ---------- schedule ---------- */
+  .sched{list-style:none;margin:0;padding:0}
+  .sched li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
+  .sched li:first-child{border-top:none}
+  .sched li.is-next{background:var(--team-bg)}
+  .sched .g-when{flex:0 0 168px;line-height:1.25}
+  .sched .g-when b{font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;font-weight:700;display:block}
+  .sched .g-when span{font-size:.86rem;color:var(--muted)}
+  .sched li.is-next .g-when span{color:var(--team-ink);opacity:.85}
+  .sched .g-match{flex:1 1 200px;line-height:1.3}
+  .sched .g-match b{font-weight:700;font-size:1.02rem;display:block}
+  .sched .g-match span{font-size:.86rem;color:var(--muted)}
+  .sched li.is-next .g-match span{color:var(--team-ink);opacity:.85}
+  .g-status{flex:0 0 auto;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
+  .g-status.next{background:var(--team-line);border-color:var(--team-line);color:#fff}
+  @media (prefers-color-scheme: dark){ .g-status.next{color:#0e1f08} }
+
+  /* ---------- main tabs ---------- */
+  .maintabs{display:flex;gap:4px;margin:18px 0 0;border-bottom:3px solid var(--navy)}
+  .maintabs button{flex:1 1 0;border:none;background:transparent;color:var(--muted);font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:1.4rem;padding:12px 10px 10px;cursor:pointer;min-height:52px;border-bottom:4px solid transparent;margin-bottom:-3px}
+  .maintabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+  .maintabs button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+  @media (prefers-color-scheme: dark){ .maintabs{border-bottom-color:var(--line)} }
+  .sched .g-score{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.35rem;white-space:nowrap;color:var(--ink)}
+  .g-status.win{background:#0a7a3d;border-color:#0a7a3d;color:#fff}
+  .g-status.loss{background:#b3271e;border-color:#b3271e;color:#fff}
+  .g-status.tie{background:var(--gold);border-color:var(--gold);color:#231a00}
+  .g-scorers{flex:1 1 100%;font-size:.88rem;color:var(--muted);line-height:1.4}
+  .g-scorers strong{color:var(--ink)}
+  .gamelog-empty{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);font-size:.95rem}
+  .gamelog-empty p{margin:0}
+
+  /* ---------- B division results ---------- */
+  .b-list{list-style:none;margin:0;padding:0}
+  .b-list li{padding:13px 14px;border-top:1px solid var(--line)}
+  .b-list li:first-child{border-top:none}
+  .b-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .b-date{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.12rem;flex:0 0 auto}
+  .b-match{flex:1 1 220px;font-size:1.02rem;line-height:1.3}
+  .b-match .b-winner{font-weight:800}
+  .b-match .b-vs{color:var(--muted);font-weight:500}
+  .b-score{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.5rem;white-space:nowrap}
+  .b-score .b-win-num{color:var(--blue)}
+  .b-tag{flex:0 0 auto;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
+  .b-tag.manual{background:var(--gold);border-color:var(--gold);color:#231a00}
+  .b-tag.inferred{background:var(--surface2)}
+  .b-scorers{margin-top:7px;font-size:.9rem;line-height:1.45;color:var(--muted)}
+  .b-scorers .b-teamline{display:block}
+  .b-scorers strong{color:var(--ink)}
+  .b-combined-note{font-size:.88rem;color:var(--muted);margin-top:6px}
+
+  /* ---------- view tabs ---------- */
+  .views{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .views button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:1rem;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+  .views button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .views button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#04121f} }
+
+  /* ---------- controls ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 12px;align-items:flex-end}
+  .controls .field{display:flex;flex-direction:column;gap:4px}
+  .controls .field label{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .controls .search{flex:1 1 210px}
+  .controls input[type="search"], .controls select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+  .controls .teamfield{flex:0 1 250px}
+  .controls input:focus-visible,.controls select:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .presets .plabel{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .presets button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:44px}
+  .presets button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  @media (prefers-color-scheme: dark){ .presets button[aria-pressed="true"]{color:#04121f} }
+  .count-line{font-size:.9rem;color:var(--muted);margin:4px 2px 10px}
+  .count-line strong{color:var(--ink)}
+
+  /* ---------- tables ---------- */
+  .table-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+  table{border-collapse:collapse;width:100%;font-size:.95rem}
+  thead th{background:var(--th-bg);color:var(--th-ink);font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.86rem;text-align:right;padding:0}
+  thead th:first-child{text-align:center}
+  thead th button{display:block;width:100%;background:none;border:none;color:inherit;font:inherit;text-align:inherit;padding:11px 10px;cursor:pointer;min-height:44px;white-space:nowrap}
+  thead th .th-static{display:block;padding:11px 10px}
+  thead th button .arr{color:var(--gold);font-size:.75em}
+  tbody td{padding:9px 10px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody td:first-child{text-align:center;color:var(--muted);font-weight:600}
+  tbody td:nth-child(2){text-align:left;white-space:normal}
+  tbody tr:nth-child(even){background:var(--row-alt)}
+  td.player{font-weight:700}
+  td.player .team-sub{display:none}
+  td.pts{font-weight:800}
+  td.team{color:var(--muted)}
+  tr.is-team{background:var(--team-bg) !important}
+  tr.is-team td{border-top-color:var(--team-line);color:var(--team-ink);font-weight:700}
+  tr.is-swamp td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+  .empty-row td{text-align:center !important;color:var(--muted);padding:26px 10px;white-space:normal}
+  .more-row{display:flex;gap:10px;justify-content:center;padding:14px;flex-wrap:wrap}
+  .more-row button{border:1.5px solid var(--blue);background:var(--surface);color:var(--blue);font-weight:700;border-radius:8px;padding:9px 20px;cursor:pointer;min-height:44px}
+  .more-row button.primary{background:var(--blue);color:#fff}
+  @media (prefers-color-scheme: dark){ .more-row button.primary{color:#04121f} }
+
+  .section-note{font-size:.9rem;color:var(--muted);margin:0 2px 10px;max-width:70ch}
+  h2.sec{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em;margin:26px 0 6px}
+  .diff-pos{color:#0a7a3d;font-weight:700}
+  .diff-neg{color:#b3271e;font-weight:700}
+  @media (prefers-color-scheme: dark){ .diff-pos{color:#4cc38a} .diff-neg{color:#ff8a80} }
+
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:.88rem;color:var(--muted)}
+  footer p{margin:0 0 8px;max-width:75ch}
+  footer strong{color:var(--ink)}
+  .hidden{display:none !important}
+
+  @media (max-width:760px){
+    .leaders{grid-template-columns:1fr 1fr}
+    .leader .val{font-size:2.1rem}
+  }
+  @media (max-width:560px){
+    table{font-size:.88rem}
+    thead th button, thead th .th-static{padding:10px 6px}
+    tbody td{padding:8px 6px}
+    .col-gpg,.col-apg,.col-team{display:none}
+    td.player .team-sub{display:block;font-weight:500;font-size:.76rem;color:var(--muted)}
+    .controls .teamfield{flex:1 1 100%}
+    .sched .g-when{flex-basis:118px}
+    .tc-place{text-align:left}
+    .maintabs button{font-size:1.08rem;padding-left:4px;padding-right:4px;letter-spacing:.06em}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="band">
+    <div class="band-inner">
+      <p class="league-line" id="bandLeague">ESSA Hockey &middot; Winter Men&rsquo;s Open Ice &middot; Tier B</p>
+      <h1>Swamp <span class="accent">Donkeys</span></h1>
+      <div class="band-meta">
+        <span><strong>Stats as of:</strong> Dec 9, 2026</span>
+        <span><strong>Through:</strong> games of Dec 6, 2026</span>
+        <span><a id="sourceLink" href="https://essahockey.com/essahockey1/?c=stats_and_standings&a=detail&d=127" target="_blank" rel="noopener">Source: ESSA stats &amp; standings</a></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main tabs -->
+  <nav class="maintabs" role="tablist" aria-label="Main sections">
+    <button type="button" role="tab" data-tab="points" aria-selected="true" aria-controls="tab-points">Points</button>
+    <button type="button" role="tab" data-tab="swamp" aria-selected="false" aria-controls="tab-swamp">Swamp Donkeys</button>
+    <button type="button" role="tab" data-tab="bresults" aria-selected="false" aria-controls="tab-bresults">B Results</button>
+  </nav>
+
+  <div id="tab-points" role="tabpanel" aria-label="League points, skaters, goalies and standings">
+  <!-- Tier filter -->
+  <div class="tierbar" role="group" aria-label="Filter by tier">
+    <span class="tierbar-label">Tier</span>
+    <div class="tier-pills" id="tierPills">
+      <button type="button" data-tier="ALL" aria-pressed="true">All tiers</button>
+      <button type="button" data-tier="B" aria-pressed="false">B</button>
+      <button type="button" data-tier="C1" aria-pressed="false">C1</button>
+      <button type="button" data-tier="C2" aria-pressed="false">C2</button>
+      <button type="button" data-tier="C3" aria-pressed="false">C3</button>
+      <button type="button" data-tier="D" aria-pressed="false">D</button>
+    </div>
+    <p class="tier-note" id="tierNote"></p>
+  </div>
+
+  <!-- Leader cards -->
+  <section aria-label="League leaders">
+    <div class="leaders" id="leaderCards"></div>
+    <p class="tap-hint">Tap a card to sort the skater table by that category.</p>
+  </section>
+
+  <!-- View tabs -->
+  <nav class="views" role="tablist" aria-label="Stats views">
+    <button type="button" role="tab" data-view="skaters" aria-selected="true">League Skaters</button>
+    <button type="button" role="tab" data-view="goalies" aria-selected="false">Goalies</button>
+    <button type="button" role="tab" data-view="standings" aria-selected="false">Standings</button>
+  </nav>
+
+  <!-- SKATERS / SWAMP -->
+  <section id="view-skaters">
+    <div class="controls">
+      <div class="field search">
+        <label for="searchBox">Search</label>
+        <input type="search" id="searchBox" placeholder="Search a player&hellip;" autocomplete="off">
+      </div>
+      <div class="field teamfield">
+        <label for="teamFilter">Team</label>
+        <select id="teamFilter"></select>
+      </div>
+    </div>
+    <div class="presets" role="group" aria-label="Sort by category">
+      <span class="plabel">Leaders by</span>
+      <button type="button" data-preset="PTS" aria-pressed="true">Points</button>
+      <button type="button" data-preset="G" aria-pressed="false">Goals</button>
+      <button type="button" data-preset="A" aria-pressed="false">Assists</button>
+      <button type="button" data-preset="PPG" aria-pressed="false">Points / Game</button>
+    </div>
+    <p class="count-line" id="countLine"></p>
+    <div class="table-card">
+      <table id="skaterTable">
+        <thead><tr id="skaterHead"></tr></thead>
+        <tbody id="skaterBody"></tbody>
+      </table>
+      <div class="more-row" id="skaterMore"></div>
+    </div>
+    <p class="section-note" style="margin-top:10px">RK is the rank under the current sort. Tap any column header to sort by it; tap again to reverse. PPG = points per game, G/GP = goals per game, A/GP = assists per game.</p>
+  </section>
+
+  <!-- GOALIES -->
+  <section id="view-goalies" class="hidden">
+    <h2 class="sec">Goalies &mdash; lowest GAA</h2>
+    <p class="section-note" id="goalieNote"></p>
+    <div class="controls">
+      <div class="field search">
+        <label for="goalieSearch">Search</label>
+        <input type="search" id="goalieSearch" placeholder="Search a goalie&hellip;" autocomplete="off">
+      </div>
+    </div>
+    <p class="count-line" id="goalieCount"></p>
+    <div class="table-card">
+      <table id="goalieTable">
+        <thead><tr id="goalieHead"></tr></thead>
+        <tbody id="goalieBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STANDINGS -->
+  <section id="view-standings" class="hidden">
+    <h2 class="sec">Standings</h2>
+    <p class="section-note" id="standNote"></p>
+    <div class="table-card">
+      <table id="standTable">
+        <thead><tr id="standHead"></tr></thead>
+        <tbody id="standBody"></tbody>
+      </table>
+    </div>
+  </section>
+  </div><!-- /tab-points -->
+
+  <!-- SWAMP DONKEYS TAB -->
+  <div id="tab-swamp" role="tabpanel" class="hidden" aria-label="Swamp Donkeys overview">
+    <section class="team-card" aria-label="Swamp Donkeys team summary">
+      <div class="tc-head">
+        <div>
+          <p class="tc-label">Swamp Donkeys &middot; Season record</p>
+          <p class="tc-record" id="tcRecord"></p>
+        </div>
+        <div class="tc-place" id="tcPlace"></div>
+      </div>
+      <div class="team-stats" id="tcStats"></div>
+      <p class="tc-next" id="tcNext"></p>
+      <div class="tc-leaders">
+        <h3>Team scoring leaders</h3>
+        <ol id="tcLeaders"></ol>
+      </div>
+    </section>
+
+    <section aria-label="Swamp Donkeys schedule and results">
+      <h2 class="sec">Schedule &amp; Results</h2>
+      <p class="section-note" id="schedNote"></p>
+      <div class="table-card">
+        <ul class="sched" id="schedList"></ul>
+      </div>
+    </section>
+
+    <section aria-label="Game-by-game scoring">
+      <h2 class="sec">Game-by-Game Scoring</h2>
+      <p class="section-note" id="gameLogNote"></p>
+      <div id="gameLogList"></div>
+    </section>
+
+    <section aria-label="Swamp Donkeys full team stats">
+      <h2 class="sec">Full Team Stats</h2>
+      <p class="section-note" id="rosterNote"></p>
+      <div class="table-card">
+        <table id="rosterTable">
+          <thead><tr>
+            <th><span class="th-static">RK</span></th>
+            <th style="text-align:left"><span class="th-static">Player</span></th>
+            <th><span class="th-static">GP</span></th>
+            <th><span class="th-static">G</span></th>
+            <th><span class="th-static">A</span></th>
+            <th><span class="th-static">PTS</span></th>
+            <th><span class="th-static">PPG</span></th>
+          </tr></thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div><!-- /tab-swamp -->
+
+  <!-- B RESULTS TAB -->
+  <div id="tab-bresults" role="tabpanel" class="hidden" aria-label="B division results">
+    <section aria-label="B division game results">
+      <h2 class="sec">B Division Results</h2>
+      <p class="section-note" id="bNote"></p>
+      <div id="bResultsList"></div>
+    </section>
+
+    <section aria-label="Combined totals" id="bCombinedSection" class="hidden">
+      <h2 class="sec">Combined Totals</h2>
+      <p class="section-note">When a team posts two games in one stats update, only the combined goals for and against across both games can be worked out. Those totals are listed here exactly as combined &mdash; they are never split across the two games.</p>
+      <div id="bCombinedList"></div>
+    </section>
+  </div><!-- /tab-bresults -->
+
+  <footer>
+    <p><strong>About these numbers:</strong> <span id="footerCounts"></span> A blank goals or assists value on the ESSA page counts as 0, and PTS = G + A. Placeholder roster rows (&ldquo;^ ^&rdquo; / &ldquo;* *&rdquo;) are dropped, and a few players appear twice &mdash; once for each team ESSA lists them with &mdash; kept as separate rows, the same way ESSA lists them.</p>
+    <p><strong>Tiers:</strong> the B, C1, C2, C3 and D groups are ESSA&rsquo;s own team groups for this division, as shown on the ESSA stats page. TBD has no tier, so it appears only in the All tiers view. Picking a tier filters the Points tab &mdash; leaders, skaters, goalies and standings together. The Swamp Donkeys tab always shows the full team picture; the Donkeys are a B team.</p>
+    <p><strong>Stats lag:</strong> ESSA posted the Dec 5&ndash;6 games in the update checked on Dec 9, 2026 &mdash; the player and standings numbers above now run through the games of Dec 6, 2026, including the Dec 5 loss to Precision Markings.</p>
+    <p><strong>Scores:</strong> ESSA does not publish scores for individual games. A finished game on the schedule shows a score only where one is known: a score remembered from a past game, or &mdash; from the Dec 6, 2026 stats snapshot onward &mdash; a score worked out from the change in the team&rsquo;s goals-for and goals-against totals when ESSA posts new stats. Where only the win or loss is remembered, the game shows Win or Loss with no score and no score is invented for it. That same update-to-update comparison credits each new game&rsquo;s goals and assists to the players who scored them, listed under Game-by-Game Scoring on the Swamp Donkeys tab; games already played can&rsquo;t be reconstructed that way. The B Results tab applies the same method across all six B-tier teams &mdash; a game gets a score there only when both teams posted exactly one new game and their goals-for and goals-against changes mirror each other.</p>
+    <p>Sources: <a id="footerSource" href="https://essahockey.com/essahockey1/?c=stats_and_standings&a=detail&d=127" target="_blank" rel="noopener">essahockey.com &mdash; ESSA stats &amp; standings</a> &middot; <a href="https://essahockey.com/essahockey1/?c=schedules&a=detail&d=127" target="_blank" rel="noopener">ESSA schedule</a></p>
+  </footer>
+</div>
+
+<script>
+var DATA = {"source_url":"https://essahockey.com/essahockey1/?c=stats_and_standings&a=detail&d=127","league":"Winter Men's Open Ice","season":"2026 Winter Ice Hockey (October - April)","as_of":"2026-12-09","default_division":127,"note":"Men's Open Ice only (other ESSA divisions removed Dec 5, 2026 at Dale's request). Blank G/A = 0. PPG = PTS/GP. Placeholder roster rows dropped. Players appearing for two teams are listed separately per team, as ESSA lists them. Tier is ESSA's own team_group per team, read from the standings rows' CSS class on the ESSA stats page.","manual_scores":{"2026-12-05":{"gf":1,"ga":5,"scorers":[{"name":"Jake Ross","g":1,"a":0},{"name":"Mitchell Clarke","g":0,"a":1}],"games":["2026-12-05"],"combined":false}},"manual_outcomes":{"2026-10-18":"W","2026-11-01":"L","2026-11-08":"W","2026-11-15":"L","2026-11-28":"W","2026-11-29":"W"},"inferred_results":{},"b_results":[{"date":"2026-12-05","home":"Swamp Donkeys","away":"Precision Markings","home_goals":1,"away_goals":5,"home_scorers":[{"name":"Jake Ross","g":1,"a":0},{"name":"Mitchell Clarke","g":0,"a":1}],"away_scorers":[],"source":"manual","combined":false},{"date":"2026-12-06","home":"Sparks","away":"Bandits","home_goals":5,"away_goals":7,"home_scorers":[{"name":"Matthew De Angelis","g":1,"a":1},{"name":"Brad Bailey","g":0,"a":2},{"name":"Cody Symes","g":0,"a":1},{"name":"Jesse Dale","g":0,"a":1},{"name":"Tyler Ewing","g":0,"a":1}],"away_scorers":[{"name":"Tom Exton","g":3,"a":3},{"name":"Cam Cochrane","g":2,"a":3},{"name":"Matt Friebe","g":1,"a":1},{"name":"Doug Ross","g":1,"a":0},{"name":"Nicolas Plourde","g":0,"a":6},{"name":"Bryan Higgins","g":0,"a":1}],"source":"inferred","combined":false},{"date":"2026-12-06","home":"Trash Pandas","away":"Dusty Dimes","home_goals":1,"away_goals":5,"home_scorers":[{"name":"Matthew Iacobellis","g":1,"a":0},{"name":"Danny Lawson","g":0,"a":1},{"name":"Logan McDonald","g":0,"a":1}],"away_scorers":[{"name":"Travis Bonnyman","g":3,"a":0},{"name":"Beniam Muluneh","g":1,"a":2},{"name":"Ryan Davies","g":1,"a":0},{"name":"Darcy Tainsh","g":0,"a":1},{"name":"Westin Bristow","g":0,"a":1}],"source":"inferred","combined":false}],"b_combined":[],"divisions":{"127":{"division_id":127,"division":"Winter Men's Open Ice","players":[{"name":"Tom Exton","team":"Bandits","GP":6,"G":19,"A":9,"PTS":28,"PPG":4.67,"GPG":3.17,"APG":1.5,"tier":"B","rank_pts":1},{"name":"Denver Arcan","team":"Healthy Scratches","GP":6,"G":6,"A":15,"PTS":21,"PPG":3.5,"GPG":1.0,"APG":2.5,"tier":"B","rank_pts":2},{"name":"Jayden Steele","team":"Healthy Scratches","GP":6,"G":6,"A":15,"PTS":21,"PPG":3.5,"GPG":1.0,"APG":2.5,"tier":"B","rank_pts":3},{"name":"Sam Bussin","team":"You People","GP":6,"G":10,"A":7,"PTS":17,"PPG":2.83,"GPG":1.67,"APG":1.17,"tier":"D","rank_pts":4},{"name":"Cam Knight","team":"Healthy Scratches","GP":5,"G":10,"A":6,"PTS":16,"PPG":3.2,"GPG":2.0,"APG":1.2,"tier":"B","rank_pts":5},{"name":"Brett Bannister","team":"Precision Markings","GP":6,"G":8,"A":8,"PTS":16,"PPG":2.67,"GPG":1.33,"APG":1.33,"tier":"B","rank_pts":6},{"name":"Cam Cochrane","team":"Bandits","GP":7,"G":3,"A":13,"PTS":16,"PPG":2.29,"GPG":0.43,"APG":1.86,"tier":"B","rank_pts":7},{"name":"Dakota Hynes","team":"Dangle Berries","GP":6,"G":6,"A":9,"PTS":15,"PPG":2.5,"GPG":1.0,"APG":1.5,"tier":"C1","rank_pts":8},{"name":"Luke Wensing","team":"Kraken Beers","GP":6,"G":4,"A":11,"PTS":15,"PPG":2.5,"GPG":0.67,"APG":1.83,"tier":"C3","rank_pts":9},{"name":"Michael O'Brien","team":"Swamp Donkeys","GP":6,"G":7,"A":6,"PTS":13,"PPG":2.17,"GPG":1.17,"APG":1.0,"tier":"B","rank_pts":10},{"name":"Tim MacDougall","team":"Precision Markings","GP":6,"G":7,"A":6,"PTS":13,"PPG":2.17,"GPG":1.17,"APG":1.0,"tier":"B","rank_pts":11},{"name":"Joe Cochrane","team":"Bandits","GP":6,"G":4,"A":9,"PTS":13,"PPG":2.17,"GPG":0.67,"APG":1.5,"tier":"B","rank_pts":12},{"name":"Nicolas Plourde","team":"Bandits","GP":7,"G":1,"A":12,"PTS":13,"PPG":1.86,"GPG":0.14,"APG":1.71,"tier":"B","rank_pts":13},{"name":"Charlie Jeans","team":"Rangers","GP":5,"G":7,"A":5,"PTS":12,"PPG":2.4,"GPG":1.4,"APG":1.0,"tier":"C3","rank_pts":14},{"name":"Jake Pacheco","team":"Dangle Berries","GP":6,"G":7,"A":5,"PTS":12,"PPG":2.0,"GPG":1.17,"APG":0.83,"tier":"C1","rank_pts":15},{"name":"Bill Kennedy","team":"Canadian Club","GP":6,"G":6,"A":6,"PTS":12,"PPG":2.0,"GPG":1.0,"APG":1.0,"tier":"D","rank_pts":16},{"name":"Julian Cseresnyesi","team":"Kraken Beers","GP":6,"G":3,"A":9,"PTS":12,"PPG":2.0,"GPG":0.5,"APG":1.5,"tier":"C3","rank_pts":17},{"name":"Mitchell Robinson","team":"Healthy Scratches","GP":5,"G":7,"A":4,"PTS":11,"PPG":2.2,"GPG":1.4,"APG":0.8,"tier":"B","rank_pts":18},{"name":"Tate Beckstead","team":"Banging Beavers","GP":5,"G":6,"A":5,"PTS":11,"PPG":2.2,"GPG":1.2,"APG":1.0,"tier":"C1","rank_pts":19},{"name":"Adam Pietras","team":"Kraken Beers","GP":5,"G":5,"A":6,"PTS":11,"PPG":2.2,"GPG":1.0,"APG":1.2,"tier":"C3","rank_pts":20},{"name":"Brendan Bales","team":"Mighty Drunks","GP":5,"G":5,"A":6,"PTS":11,"PPG":2.2,"GPG":1.0,"APG":1.2,"tier":"C1","rank_pts":21},{"name":"Brad Smith","team":"You People","GP":6,"G":4,"A":7,"PTS":11,"PPG":1.83,"GPG":0.67,"APG":1.17,"tier":"D","rank_pts":22},{"name":"Westin Bristow","team":"Dusty Dimes","GP":7,"G":7,"A":3,"PTS":10,"PPG":1.43,"GPG":1.0,"APG":0.43,"tier":"B","rank_pts":23},{"name":"Nick Franke","team":"You People","GP":5,"G":5,"A":5,"PTS":10,"PPG":2.0,"GPG":1.0,"APG":1.0,"tier":"D","rank_pts":24},{"name":"Liam Wauchope","team":"9th Liners","GP":5,"G":4,"A":6,"PTS":10,"PPG":2.0,"GPG":0.8,"APG":1.2,"tier":"D","rank_pts":25},{"name":"Bud Mcnabb","team":"Parking Lot Kings","GP":6,"G":3,"A":7,"PTS":10,"PPG":1.67,"GPG":0.5,"APG":1.17,"tier":"D","rank_pts":26},{"name":"Daniel Hastings","team":"Healthy Scratches","GP":6,"G":1,"A":9,"PTS":10,"PPG":1.67,"GPG":0.17,"APG":1.5,"tier":"B","rank_pts":27},{"name":"Owen Pacitto","team":"Goal Diggers","GP":6,"G":7,"A":2,"PTS":9,"PPG":1.5,"GPG":1.17,"APG":0.33,"tier":"C1","rank_pts":28},{"name":"Aydan Payne","team":"Healthy Scratches","GP":6,"G":6,"A":3,"PTS":9,"PPG":1.5,"GPG":1.0,"APG":0.5,"tier":"B","rank_pts":29},{"name":"Cole Van Delen","team":"Whiskey Dekes","GP":4,"G":5,"A":4,"PTS":9,"PPG":2.25,"GPG":1.25,"APG":1.0,"tier":"C2","rank_pts":30},{"name":"Aaron Schrank","team":"Parking Lot Kings","GP":6,"G":4,"A":5,"PTS":9,"PPG":1.5,"GPG":0.67,"APG":0.83,"tier":"D","rank_pts":31},{"name":"Reilly Sutton","team":"Goonies","GP":5,"G":3,"A":6,"PTS":9,"PPG":1.8,"GPG":0.6,"APG":1.2,"tier":"D","rank_pts":32},{"name":"Mitchell Clarke","team":"Swamp Donkeys","GP":6,"G":3,"A":6,"PTS":9,"PPG":1.5,"GPG":0.5,"APG":1.0,"tier":"B","rank_pts":33},{"name":"Ryan Davies","team":"Dusty Dimes","GP":7,"G":3,"A":6,"PTS":9,"PPG":1.29,"GPG":0.43,"APG":0.86,"tier":"B","rank_pts":34},{"name":"Adam Waite","team":"Healthy Scratches","GP":6,"G":2,"A":7,"PTS":9,"PPG":1.5,"GPG":0.33,"APG":1.17,"tier":"B","rank_pts":35},{"name":"Cole Gilliland","team":"Dangle Berries","GP":6,"G":2,"A":7,"PTS":9,"PPG":1.5,"GPG":0.33,"APG":1.17,"tier":"C1","rank_pts":36},{"name":"Jeremy Osborne","team":"Wingmen","GP":6,"G":2,"A":7,"PTS":9,"PPG":1.5,"GPG":0.33,"APG":1.17,"tier":"C2","rank_pts":37},{"name":"Brett Stella","team":"Swamp Donkeys","GP":7,"G":1,"A":8,"PTS":9,"PPG":1.29,"GPG":0.14,"APG":1.14,"tier":"B","rank_pts":38},{"name":"Danny Lawson","team":"Trash Pandas","GP":7,"G":6,"A":2,"PTS":8,"PPG":1.14,"GPG":0.86,"APG":0.29,"tier":"C2","rank_pts":39},{"name":"Andrew Brinkman","team":"Pinestone","GP":3,"G":4,"A":4,"PTS":8,"PPG":2.67,"GPG":1.33,"APG":1.33,"tier":"C2","rank_pts":40},{"name":"Nevin Hamilton","team":"Wingmen","GP":4,"G":4,"A":4,"PTS":8,"PPG":2.0,"GPG":1.0,"APG":1.0,"tier":"C2","rank_pts":41},{"name":"Chris Major","team":"Rangers","GP":6,"G":4,"A":4,"PTS":8,"PPG":1.33,"GPG":0.67,"APG":0.67,"tier":"C3","rank_pts":42},{"name":"Myles Cook","team":"Tigers","GP":6,"G":4,"A":4,"PTS":8,"PPG":1.33,"GPG":0.67,"APG":0.67,"tier":"D","rank_pts":43},{"name":"Gage Jamse","team":"Healthy Scratches","GP":5,"G":3,"A":5,"PTS":8,"PPG":1.6,"GPG":0.6,"APG":1.0,"tier":"B","rank_pts":44},{"name":"Owen Davey","team":"Lager Lineup","GP":5,"G":3,"A":5,"PTS":8,"PPG":1.6,"GPG":0.6,"APG":1.0,"tier":"C1","rank_pts":45},{"name":"Andy Schrank","team":"Parking Lot Kings","GP":6,"G":3,"A":5,"PTS":8,"PPG":1.33,"GPG":0.5,"APG":0.83,"tier":"D","rank_pts":46},{"name":"David Ninnim","team":"Royals","GP":6,"G":3,"A":5,"PTS":8,"PPG":1.33,"GPG":0.5,"APG":0.83,"tier":"D","rank_pts":47},{"name":"Mark Blowes","team":"Mighty Drunks","GP":4,"G":2,"A":6,"PTS":8,"PPG":2.0,"GPG":0.5,"APG":1.5,"tier":"C1","rank_pts":48},{"name":"Jacob Coughlin","team":"Goal Diggers","GP":5,"G":2,"A":6,"PTS":8,"PPG":1.6,"GPG":0.4,"APG":1.2,"tier":"C1","rank_pts":49},{"name":"Brody Young","team":"Lager Lineup","GP":6,"G":2,"A":6,"PTS":8,"PPG":1.33,"GPG":0.33,"APG":1.0,"tier":"C1","rank_pts":50},{"name":"Doug Ross","team":"Bandits","GP":6,"G":2,"A":6,"PTS":8,"PPG":1.33,"GPG":0.33,"APG":1.0,"tier":"B","rank_pts":51},{"name":"Kevin Bozzo","team":"Kraken Beers","GP":6,"G":0,"A":8,"PTS":8,"PPG":1.33,"GPG":0.0,"APG":1.33,"tier":"C3","rank_pts":52},{"name":"Conner Cristan","team":"Kraken Beers","GP":3,"G":6,"A":1,"PTS":7,"PPG":2.33,"GPG":2.0,"APG":0.33,"tier":"C3","rank_pts":53},{"name":"Luke Tomlinson","team":"Sparks","GP":3,"G":5,"A":2,"PTS":7,"PPG":2.33,"GPG":1.67,"APG":0.67,"tier":"B","rank_pts":54},{"name":"Nathan Nealon","team":"Goonies","GP":4,"G":5,"A":2,"PTS":7,"PPG":1.75,"GPG":1.25,"APG":0.5,"tier":"D","rank_pts":55},{"name":"Mike Orr","team":"Parking Lot Kings","GP":6,"G":5,"A":2,"PTS":7,"PPG":1.17,"GPG":0.83,"APG":0.33,"tier":"D","rank_pts":56},{"name":"Brendan Beeching","team":"Banging Beavers","GP":4,"G":4,"A":3,"PTS":7,"PPG":1.75,"GPG":1.0,"APG":0.75,"tier":"C1","rank_pts":57},{"name":"Liam Keene","team":"AM Lumber","GP":4,"G":4,"A":3,"PTS":7,"PPG":1.75,"GPG":1.0,"APG":0.75,"tier":"C3","rank_pts":58},{"name":"Joshua Colavito","team":"Goonies","GP":4,"G":3,"A":4,"PTS":7,"PPG":1.75,"GPG":0.75,"APG":1.0,"tier":"D","rank_pts":59},{"name":"Niall Campbell","team":"Mechanics","GP":4,"G":3,"A":4,"PTS":7,"PPG":1.75,"GPG":0.75,"APG":1.0,"tier":"C2","rank_pts":60},{"name":"Trevor Dilks","team":"Goonies","GP":4,"G":3,"A":4,"PTS":7,"PPG":1.75,"GPG":0.75,"APG":1.0,"tier":"D","rank_pts":61},{"name":"Benjamin Crawford","team":"Lager Lineup","GP":5,"G":3,"A":4,"PTS":7,"PPG":1.4,"GPG":0.6,"APG":0.8,"tier":"C1","rank_pts":62},{"name":"Jake Ross","team":"Swamp Donkeys","GP":5,"G":3,"A":4,"PTS":7,"PPG":1.4,"GPG":0.6,"APG":0.8,"tier":"B","rank_pts":63},{"name":"Noah Janicki","team":"Swamp Donkeys","GP":5,"G":3,"A":4,"PTS":7,"PPG":1.4,"GPG":0.6,"APG":0.8,"tier":"B","rank_pts":64},{"name":"Scott Higgins","team":"Mechanics","GP":5,"G":3,"A":4,"PTS":7,"PPG":1.4,"GPG":0.6,"APG":0.8,"tier":"C2","rank_pts":65},{"name":"Mike Kokelj","team":"Canadian Club","GP":6,"G":3,"A":4,"PTS":7,"PPG":1.17,"GPG":0.5,"APG":0.67,"tier":"D","rank_pts":66},{"name":"Niklas Gardlund","team":"Royals","GP":6,"G":3,"A":4,"PTS":7,"PPG":1.17,"GPG":0.5,"APG":0.67,"tier":"D","rank_pts":67},{"name":"Beniam Muluneh","team":"Dusty Dimes","GP":7,"G":3,"A":4,"PTS":7,"PPG":1.0,"GPG":0.43,"APG":0.57,"tier":"B","rank_pts":68},{"name":"Cody Greene","team":"Mighty Drunks","GP":3,"G":2,"A":5,"PTS":7,"PPG":2.33,"GPG":0.67,"APG":1.67,"tier":"C1","rank_pts":69},{"name":"Craig Wester","team":"Kraken Beers","GP":5,"G":1,"A":6,"PTS":7,"PPG":1.4,"GPG":0.2,"APG":1.2,"tier":"C3","rank_pts":70},{"name":"Adam Vander Heyden","team":"Rangers","GP":6,"G":1,"A":6,"PTS":7,"PPG":1.17,"GPG":0.17,"APG":1.0,"tier":"C3","rank_pts":71},{"name":"Jake Hall","team":"Busch Leaguers","GP":5,"G":0,"A":7,"PTS":7,"PPG":1.4,"GPG":0.0,"APG":1.4,"tier":"C1","rank_pts":72},{"name":"Kevin Bozzo","team":"Busch Leaguers","GP":5,"G":5,"A":1,"PTS":6,"PPG":1.2,"GPG":1.0,"APG":0.2,"tier":"C1","rank_pts":73},{"name":"Michael Boschetto","team":"Canadian Club","GP":5,"G":5,"A":1,"PTS":6,"PPG":1.2,"GPG":1.0,"APG":0.2,"tier":"D","rank_pts":74},{"name":"Craig Mason","team":"Bukk Hockey","GP":4,"G":4,"A":2,"PTS":6,"PPG":1.5,"GPG":1.0,"APG":0.5,"tier":"C3","rank_pts":75},{"name":"Andrew Tyndall","team":"Busch Leaguers","GP":5,"G":4,"A":2,"PTS":6,"PPG":1.2,"GPG":0.8,"APG":0.4,"tier":"C1","rank_pts":76},{"name":"Gordon Chalmers","team":"Tigers","GP":5,"G":4,"A":2,"PTS":6,"PPG":1.2,"GPG":0.8,"APG":0.4,"tier":"D","rank_pts":77},{"name":"David Cano","team":"Swamp Donkeys","GP":6,"G":4,"A":2,"PTS":6,"PPG":1.0,"GPG":0.67,"APG":0.33,"tier":"B","rank_pts":78},{"name":"Mark Hearns","team":"Legends","GP":6,"G":4,"A":2,"PTS":6,"PPG":1.0,"GPG":0.67,"APG":0.33,"tier":"C3","rank_pts":79},{"name":"Brandon Noble","team":"Precision Markings","GP":3,"G":3,"A":3,"PTS":6,"PPG":2.0,"GPG":1.0,"APG":1.0,"tier":"B","rank_pts":80},{"name":"Chris Blinn","team":"Pinestone","GP":4,"G":3,"A":3,"PTS":6,"PPG":1.5,"GPG":0.75,"APG":0.75,"tier":"C2","rank_pts":81},{"name":"Kyle Small","team":"Wingmen","GP":5,"G":3,"A":3,"PTS":6,"PPG":1.2,"GPG":0.6,"APG":0.6,"tier":"C2","rank_pts":82},{"name":"Christopher Hassall","team":"Goal Diggers","GP":6,"G":3,"A":3,"PTS":6,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"C1","rank_pts":83},{"name":"Colin Smith","team":"Hellfish","GP":6,"G":3,"A":3,"PTS":6,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"C3","rank_pts":84},{"name":"Jesse Eenhoorn","team":"Bukk Hockey","GP":6,"G":3,"A":3,"PTS":6,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"C3","rank_pts":85},{"name":"Geoff Diamantakos","team":"Mechanics","GP":4,"G":2,"A":4,"PTS":6,"PPG":1.5,"GPG":0.5,"APG":1.0,"tier":"C2","rank_pts":86},{"name":"Harrison Clark","team":"Busch Leaguers","GP":5,"G":2,"A":4,"PTS":6,"PPG":1.2,"GPG":0.4,"APG":0.8,"tier":"C1","rank_pts":87},{"name":"Jagger Smith","team":"Dangle Berries","GP":6,"G":2,"A":4,"PTS":6,"PPG":1.0,"GPG":0.33,"APG":0.67,"tier":"C1","rank_pts":88},{"name":"Jeff Chesney","team":"Kraken Beers","GP":6,"G":2,"A":4,"PTS":6,"PPG":1.0,"GPG":0.33,"APG":0.67,"tier":"C3","rank_pts":89},{"name":"Jeffrey Campsall","team":"Legends","GP":6,"G":2,"A":4,"PTS":6,"PPG":1.0,"GPG":0.33,"APG":0.67,"tier":"C3","rank_pts":90},{"name":"Dylan Pehlemann","team":"Dusty Dimes","GP":7,"G":2,"A":4,"PTS":6,"PPG":0.86,"GPG":0.29,"APG":0.57,"tier":"B","rank_pts":91},{"name":"Ryan Frechette","team":"Wingmen","GP":4,"G":1,"A":5,"PTS":6,"PPG":1.5,"GPG":0.25,"APG":1.25,"tier":"C2","rank_pts":92},{"name":"Spencer Banting","team":"Goal Diggers","GP":4,"G":1,"A":5,"PTS":6,"PPG":1.5,"GPG":0.25,"APG":1.25,"tier":"C1","rank_pts":93},{"name":"Steven Mercer","team":"Banging Beavers","GP":4,"G":1,"A":5,"PTS":6,"PPG":1.5,"GPG":0.25,"APG":1.25,"tier":"C1","rank_pts":94},{"name":"Brad Forrest","team":"Canadian Club","GP":5,"G":1,"A":5,"PTS":6,"PPG":1.2,"GPG":0.2,"APG":1.0,"tier":"D","rank_pts":95},{"name":"Kip McCague","team":"Banging Beavers","GP":5,"G":1,"A":5,"PTS":6,"PPG":1.2,"GPG":0.2,"APG":1.0,"tier":"C1","rank_pts":96},{"name":"Jodi Hill","team":"9th Liners","GP":6,"G":1,"A":5,"PTS":6,"PPG":1.0,"GPG":0.17,"APG":0.83,"tier":"D","rank_pts":97},{"name":"Matthew Norris","team":"Precision Markings","GP":6,"G":1,"A":5,"PTS":6,"PPG":1.0,"GPG":0.17,"APG":0.83,"tier":"B","rank_pts":98},{"name":"Dale Critchley","team":"Swamp Donkeys","GP":5,"G":0,"A":6,"PTS":6,"PPG":1.2,"GPG":0.0,"APG":1.2,"tier":"B","rank_pts":99},{"name":"Quinlan Keene","team":"AM Lumber","GP":5,"G":0,"A":6,"PTS":6,"PPG":1.2,"GPG":0.0,"APG":1.2,"tier":"C3","rank_pts":100},{"name":"Matt Mitchell","team":"Banging Beavers","GP":2,"G":4,"A":1,"PTS":5,"PPG":2.5,"GPG":2.0,"APG":0.5,"tier":"C1","rank_pts":101},{"name":"Jacob Iles","team":"Lager Lineup","GP":3,"G":4,"A":1,"PTS":5,"PPG":1.67,"GPG":1.33,"APG":0.33,"tier":"C1","rank_pts":102},{"name":"Ryan Hagerman","team":"Kraken Beers","GP":4,"G":4,"A":1,"PTS":5,"PPG":1.25,"GPG":1.0,"APG":0.25,"tier":"C3","rank_pts":103},{"name":"James Willis","team":"Pinestone","GP":5,"G":4,"A":1,"PTS":5,"PPG":1.0,"GPG":0.8,"APG":0.2,"tier":"C2","rank_pts":104},{"name":"Brian Legault","team":"Ontario Vipers","GP":2,"G":3,"A":2,"PTS":5,"PPG":2.5,"GPG":1.5,"APG":1.0,"tier":"D","rank_pts":105},{"name":"Bob Duval","team":"Pinestone","GP":3,"G":3,"A":2,"PTS":5,"PPG":1.67,"GPG":1.0,"APG":0.67,"tier":"C2","rank_pts":106},{"name":"Mitchell Robinson","team":"Chiefs","GP":3,"G":3,"A":2,"PTS":5,"PPG":1.67,"GPG":1.0,"APG":0.67,"tier":"C2","rank_pts":107},{"name":"Chad Cook","team":"Bandits","GP":4,"G":3,"A":2,"PTS":5,"PPG":1.25,"GPG":0.75,"APG":0.5,"tier":"B","rank_pts":108},{"name":"Jack Kelly","team":"AM Lumber","GP":4,"G":3,"A":2,"PTS":5,"PPG":1.25,"GPG":0.75,"APG":0.5,"tier":"C3","rank_pts":109},{"name":"Connor Van Nispen","team":"Rangers","GP":5,"G":3,"A":2,"PTS":5,"PPG":1.0,"GPG":0.6,"APG":0.4,"tier":"C3","rank_pts":110},{"name":"Ethan Burleigh","team":"Whiskey Dekes","GP":5,"G":3,"A":2,"PTS":5,"PPG":1.0,"GPG":0.6,"APG":0.4,"tier":"C2","rank_pts":111},{"name":"Jake Tomlinson","team":"Sparks","GP":5,"G":3,"A":2,"PTS":5,"PPG":1.0,"GPG":0.6,"APG":0.4,"tier":"B","rank_pts":112},{"name":"Travis Bonnyman","team":"Dusty Dimes","GP":5,"G":3,"A":2,"PTS":5,"PPG":1.0,"GPG":0.6,"APG":0.4,"tier":"B","rank_pts":113},{"name":"Angelo Bullock","team":"Whiskey Dekes","GP":6,"G":3,"A":2,"PTS":5,"PPG":0.83,"GPG":0.5,"APG":0.33,"tier":"C2","rank_pts":114},{"name":"Dylan Hamilton Karvouniaris","team":"Royals","GP":6,"G":3,"A":2,"PTS":5,"PPG":0.83,"GPG":0.5,"APG":0.33,"tier":"D","rank_pts":115},{"name":"Jake Taylor","team":"Busch Leaguers","GP":6,"G":3,"A":2,"PTS":5,"PPG":0.83,"GPG":0.5,"APG":0.33,"tier":"C1","rank_pts":116},{"name":"James Mainville","team":"Parking Lot Kings","GP":6,"G":3,"A":2,"PTS":5,"PPG":0.83,"GPG":0.5,"APG":0.33,"tier":"D","rank_pts":117},{"name":"Josh Coughlin","team":"Goal Diggers","GP":6,"G":3,"A":2,"PTS":5,"PPG":0.83,"GPG":0.5,"APG":0.33,"tier":"C1","rank_pts":118},{"name":"Matt Marshall","team":"Lager Lineup","GP":6,"G":3,"A":2,"PTS":5,"PPG":0.83,"GPG":0.5,"APG":0.33,"tier":"C1","rank_pts":119},{"name":"Chris Exton","team":"Bandits","GP":3,"G":2,"A":3,"PTS":5,"PPG":1.67,"GPG":0.67,"APG":1.0,"tier":"B","rank_pts":120},{"name":"Josh Kacsala","team":"Parking Lot Kings","GP":4,"G":2,"A":3,"PTS":5,"PPG":1.25,"GPG":0.5,"APG":0.75,"tier":"D","rank_pts":121},{"name":"Mathew Nangle","team":"Royals","GP":4,"G":2,"A":3,"PTS":5,"PPG":1.25,"GPG":0.5,"APG":0.75,"tier":"D","rank_pts":122},{"name":"Jack Boos","team":"Swamp Donkeys","GP":5,"G":2,"A":3,"PTS":5,"PPG":1.0,"GPG":0.4,"APG":0.6,"tier":"B","rank_pts":123},{"name":"Logan Nowak","team":"Busch Leaguers","GP":5,"G":2,"A":3,"PTS":5,"PPG":1.0,"GPG":0.4,"APG":0.6,"tier":"C1","rank_pts":124},{"name":"Sparrow Als","team":"Goonies","GP":6,"G":2,"A":3,"PTS":5,"PPG":0.83,"GPG":0.33,"APG":0.5,"tier":"D","rank_pts":125},{"name":"Matt Friebe","team":"Bandits","GP":7,"G":2,"A":3,"PTS":5,"PPG":0.71,"GPG":0.29,"APG":0.43,"tier":"B","rank_pts":126},{"name":"Adam Soos","team":"Precision Markings","GP":4,"G":1,"A":4,"PTS":5,"PPG":1.25,"GPG":0.25,"APG":1.0,"tier":"B","rank_pts":127},{"name":"Matt Stewart","team":"9th Liners","GP":4,"G":1,"A":4,"PTS":5,"PPG":1.25,"GPG":0.25,"APG":1.0,"tier":"D","rank_pts":128},{"name":"Mike Guy","team":"Pinestone","GP":4,"G":1,"A":4,"PTS":5,"PPG":1.25,"GPG":0.25,"APG":1.0,"tier":"C2","rank_pts":129},{"name":"Ryan Sedore","team":"Mechanics","GP":4,"G":1,"A":4,"PTS":5,"PPG":1.25,"GPG":0.25,"APG":1.0,"tier":"C2","rank_pts":130},{"name":"Brendan Torlone","team":"Mighty Drunks","GP":5,"G":1,"A":4,"PTS":5,"PPG":1.0,"GPG":0.2,"APG":0.8,"tier":"C1","rank_pts":131},{"name":"Tyler Roache","team":"Bandits","GP":5,"G":1,"A":4,"PTS":5,"PPG":1.0,"GPG":0.2,"APG":0.8,"tier":"B","rank_pts":132},{"name":"Josh Michael","team":"Whiskey Dekes","GP":6,"G":1,"A":4,"PTS":5,"PPG":0.83,"GPG":0.17,"APG":0.67,"tier":"C2","rank_pts":133},{"name":"Jordy McGonnigal","team":"Legends","GP":3,"G":0,"A":5,"PTS":5,"PPG":1.67,"GPG":0.0,"APG":1.67,"tier":"C3","rank_pts":134},{"name":"Dale Griffin","team":"Mighty Drunks","GP":5,"G":0,"A":5,"PTS":5,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C1","rank_pts":135},{"name":"Jeff Gillham","team":"Bukk Hockey","GP":5,"G":0,"A":5,"PTS":5,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C3","rank_pts":136},{"name":"Logan McDonald","team":"Trash Pandas","GP":5,"G":0,"A":5,"PTS":5,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C2","rank_pts":137},{"name":"Mike McLaughlan","team":"Pinestone","GP":5,"G":0,"A":5,"PTS":5,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C2","rank_pts":138},{"name":"Andrew Collard","team":"Bukk Hockey","GP":6,"G":0,"A":5,"PTS":5,"PPG":0.83,"GPG":0.0,"APG":0.83,"tier":"C3","rank_pts":139},{"name":"Brett Braithwaite","team":"Healthy Scratches","GP":6,"G":0,"A":5,"PTS":5,"PPG":0.83,"GPG":0.0,"APG":0.83,"tier":"B","rank_pts":140},{"name":"Mitch Hall","team":"Busch Leaguers","GP":6,"G":0,"A":5,"PTS":5,"PPG":0.83,"GPG":0.0,"APG":0.83,"tier":"C1","rank_pts":141},{"name":"Nikolas Dzambas","team":"Tigers","GP":6,"G":0,"A":5,"PTS":5,"PPG":0.83,"GPG":0.0,"APG":0.83,"tier":"D","rank_pts":142},{"name":"Austin Futers","team":"9th Liners","GP":4,"G":4,"A":0,"PTS":4,"PPG":1.0,"GPG":1.0,"APG":0.0,"tier":"D","rank_pts":143},{"name":"Greg White","team":"Canadian Club","GP":5,"G":4,"A":0,"PTS":4,"PPG":0.8,"GPG":0.8,"APG":0.0,"tier":"D","rank_pts":144},{"name":"Dylan Beattie","team":"Chiefs","GP":2,"G":3,"A":1,"PTS":4,"PPG":2.0,"GPG":1.5,"APG":0.5,"tier":"C2","rank_pts":145},{"name":"Liam Brooks","team":"Kraken Beers","GP":2,"G":3,"A":1,"PTS":4,"PPG":2.0,"GPG":1.5,"APG":0.5,"tier":"C3","rank_pts":146},{"name":"Daryl Cash","team":"Mechanics","GP":3,"G":3,"A":1,"PTS":4,"PPG":1.33,"GPG":1.0,"APG":0.33,"tier":"C2","rank_pts":147},{"name":"Tyler Matson","team":"Mighty Drunks","GP":3,"G":3,"A":1,"PTS":4,"PPG":1.33,"GPG":1.0,"APG":0.33,"tier":"C1","rank_pts":148},{"name":"Colin Bird","team":"Tigers","GP":4,"G":3,"A":1,"PTS":4,"PPG":1.0,"GPG":0.75,"APG":0.25,"tier":"D","rank_pts":149},{"name":"James Duff","team":"You People","GP":4,"G":3,"A":1,"PTS":4,"PPG":1.0,"GPG":0.75,"APG":0.25,"tier":"D","rank_pts":150},{"name":"Mathew Pope","team":"AM Lumber","GP":5,"G":3,"A":1,"PTS":4,"PPG":0.8,"GPG":0.6,"APG":0.2,"tier":"C3","rank_pts":151},{"name":"Mark Campsall","team":"Legends","GP":6,"G":3,"A":1,"PTS":4,"PPG":0.67,"GPG":0.5,"APG":0.17,"tier":"C3","rank_pts":152},{"name":"Braden Henderson","team":"Wingmen","GP":1,"G":2,"A":2,"PTS":4,"PPG":4.0,"GPG":2.0,"APG":2.0,"tier":"C2","rank_pts":153},{"name":"Kyle Emms","team":"Mechanics","GP":2,"G":2,"A":2,"PTS":4,"PPG":2.0,"GPG":1.0,"APG":1.0,"tier":"C2","rank_pts":154},{"name":"Aidan Brown","team":"Sparks","GP":4,"G":2,"A":2,"PTS":4,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"B","rank_pts":155},{"name":"Clayson Goymour","team":"Banging Beavers","GP":4,"G":2,"A":2,"PTS":4,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"C1","rank_pts":156},{"name":"Easton Payne","team":"Chiefs","GP":4,"G":2,"A":2,"PTS":4,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"C2","rank_pts":157},{"name":"Matthew Meher","team":"Bandits","GP":4,"G":2,"A":2,"PTS":4,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"B","rank_pts":158},{"name":"Aidan White","team":"Lager Lineup","GP":5,"G":2,"A":2,"PTS":4,"PPG":0.8,"GPG":0.4,"APG":0.4,"tier":"C1","rank_pts":159},{"name":"Alex Banski","team":"Rangers","GP":5,"G":2,"A":2,"PTS":4,"PPG":0.8,"GPG":0.4,"APG":0.4,"tier":"C3","rank_pts":160},{"name":"Andrew Stroh","team":"Royals","GP":5,"G":2,"A":2,"PTS":4,"PPG":0.8,"GPG":0.4,"APG":0.4,"tier":"D","rank_pts":161},{"name":"Cooper Brooks","team":"Mighty Drunks","GP":5,"G":2,"A":2,"PTS":4,"PPG":0.8,"GPG":0.4,"APG":0.4,"tier":"C1","rank_pts":162},{"name":"Konner Stacey","team":"Busch Leaguers","GP":5,"G":2,"A":2,"PTS":4,"PPG":0.8,"GPG":0.4,"APG":0.4,"tier":"C1","rank_pts":163},{"name":"Mark Mccarroll","team":"Wingmen","GP":5,"G":2,"A":2,"PTS":4,"PPG":0.8,"GPG":0.4,"APG":0.4,"tier":"C2","rank_pts":164},{"name":"Tyler Ewing","team":"Sparks","GP":5,"G":2,"A":2,"PTS":4,"PPG":0.8,"GPG":0.4,"APG":0.4,"tier":"B","rank_pts":165},{"name":"Tyler Hickingbottom","team":"Dangle Berries","GP":5,"G":2,"A":2,"PTS":4,"PPG":0.8,"GPG":0.4,"APG":0.4,"tier":"C1","rank_pts":166},{"name":"Brock Bowman","team":"Lager Lineup","GP":6,"G":2,"A":2,"PTS":4,"PPG":0.67,"GPG":0.33,"APG":0.33,"tier":"C1","rank_pts":167},{"name":"Justin Arts","team":"Wingmen","GP":6,"G":2,"A":2,"PTS":4,"PPG":0.67,"GPG":0.33,"APG":0.33,"tier":"C2","rank_pts":168},{"name":"Scott Higgins","team":"Royals","GP":6,"G":2,"A":2,"PTS":4,"PPG":0.67,"GPG":0.33,"APG":0.33,"tier":"D","rank_pts":169},{"name":"Tyler Bendo","team":"Whiskey Dekes","GP":6,"G":2,"A":2,"PTS":4,"PPG":0.67,"GPG":0.33,"APG":0.33,"tier":"C2","rank_pts":170},{"name":"Adam Huitema","team":"Trash Pandas","GP":7,"G":2,"A":2,"PTS":4,"PPG":0.57,"GPG":0.29,"APG":0.29,"tier":"C2","rank_pts":171},{"name":"Adrian Gouveia","team":"Dangle Berries","GP":4,"G":1,"A":3,"PTS":4,"PPG":1.0,"GPG":0.25,"APG":0.75,"tier":"C1","rank_pts":172},{"name":"Aidan Aigeldinger","team":"Banging Beavers","GP":4,"G":1,"A":3,"PTS":4,"PPG":1.0,"GPG":0.25,"APG":0.75,"tier":"C1","rank_pts":173},{"name":"Carson Garner","team":"You People","GP":4,"G":1,"A":3,"PTS":4,"PPG":1.0,"GPG":0.25,"APG":0.75,"tier":"D","rank_pts":174},{"name":"Dylan Dever","team":"Mighty Drunks","GP":4,"G":1,"A":3,"PTS":4,"PPG":1.0,"GPG":0.25,"APG":0.75,"tier":"C1","rank_pts":175},{"name":"Garrett Heighington","team":"Kraken Beers","GP":4,"G":1,"A":3,"PTS":4,"PPG":1.0,"GPG":0.25,"APG":0.75,"tier":"C3","rank_pts":176},{"name":"Mike Marshall","team":"Dangle Berries","GP":4,"G":1,"A":3,"PTS":4,"PPG":1.0,"GPG":0.25,"APG":0.75,"tier":"C1","rank_pts":177},{"name":"Preston Kopp","team":"AM Lumber","GP":4,"G":1,"A":3,"PTS":4,"PPG":1.0,"GPG":0.25,"APG":0.75,"tier":"C3","rank_pts":178},{"name":"Ethan Byrne","team":"Mighty Drunks","GP":5,"G":1,"A":3,"PTS":4,"PPG":0.8,"GPG":0.2,"APG":0.6,"tier":"C1","rank_pts":179},{"name":"Jesse Dale","team":"Sparks","GP":5,"G":1,"A":3,"PTS":4,"PPG":0.8,"GPG":0.2,"APG":0.6,"tier":"B","rank_pts":180},{"name":"Joseph Morritt","team":"Trash Pandas","GP":5,"G":1,"A":3,"PTS":4,"PPG":0.8,"GPG":0.2,"APG":0.6,"tier":"C2","rank_pts":181},{"name":"Liam Lord","team":"Tigers","GP":5,"G":1,"A":3,"PTS":4,"PPG":0.8,"GPG":0.2,"APG":0.6,"tier":"D","rank_pts":182},{"name":"Luke McLeod","team":"Goonies","GP":5,"G":1,"A":3,"PTS":4,"PPG":0.8,"GPG":0.2,"APG":0.6,"tier":"D","rank_pts":183},{"name":"Andrew Chaulk","team":"Kraken Beers","GP":6,"G":1,"A":3,"PTS":4,"PPG":0.67,"GPG":0.17,"APG":0.5,"tier":"C3","rank_pts":184},{"name":"Brent Kelly","team":"AM Lumber","GP":6,"G":1,"A":3,"PTS":4,"PPG":0.67,"GPG":0.17,"APG":0.5,"tier":"C3","rank_pts":185},{"name":"Kyle Feeney","team":"Busch Leaguers","GP":6,"G":1,"A":3,"PTS":4,"PPG":0.67,"GPG":0.17,"APG":0.5,"tier":"C1","rank_pts":186},{"name":"Lance Boddington","team":"Precision Markings","GP":6,"G":1,"A":3,"PTS":4,"PPG":0.67,"GPG":0.17,"APG":0.5,"tier":"B","rank_pts":187},{"name":"Reilly Holdsworth","team":"AM Lumber","GP":6,"G":1,"A":3,"PTS":4,"PPG":0.67,"GPG":0.17,"APG":0.5,"tier":"C3","rank_pts":188},{"name":"Trace Leonard","team":"Canadian Club","GP":6,"G":1,"A":3,"PTS":4,"PPG":0.67,"GPG":0.17,"APG":0.5,"tier":"D","rank_pts":189},{"name":"Bryce Fong","team":"You People","GP":3,"G":0,"A":4,"PTS":4,"PPG":1.33,"GPG":0.0,"APG":1.33,"tier":"D","rank_pts":190},{"name":"Kyle Murphy","team":"Sparks","GP":3,"G":0,"A":4,"PTS":4,"PPG":1.33,"GPG":0.0,"APG":1.33,"tier":"B","rank_pts":191},{"name":"Will Langman","team":"Royals","GP":3,"G":0,"A":4,"PTS":4,"PPG":1.33,"GPG":0.0,"APG":1.33,"tier":"D","rank_pts":192},{"name":"Chad Bowman","team":"Canadian Club","GP":4,"G":0,"A":4,"PTS":4,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"D","rank_pts":193},{"name":"Max Healy","team":"Precision Markings","GP":4,"G":0,"A":4,"PTS":4,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"B","rank_pts":194},{"name":"Ryan Barr","team":"Rangers","GP":4,"G":0,"A":4,"PTS":4,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C3","rank_pts":195},{"name":"Brad Bailey","team":"Sparks","GP":5,"G":0,"A":4,"PTS":4,"PPG":0.8,"GPG":0.0,"APG":0.8,"tier":"B","rank_pts":196},{"name":"Chris Keeping","team":"Tigers","GP":5,"G":0,"A":4,"PTS":4,"PPG":0.8,"GPG":0.0,"APG":0.8,"tier":"D","rank_pts":197},{"name":"Jamie Gillespie","team":"Rangers","GP":5,"G":0,"A":4,"PTS":4,"PPG":0.8,"GPG":0.0,"APG":0.8,"tier":"C3","rank_pts":198},{"name":"Jeff Ruch","team":"Pinestone","GP":5,"G":0,"A":4,"PTS":4,"PPG":0.8,"GPG":0.0,"APG":0.8,"tier":"C2","rank_pts":199},{"name":"Riley Cochrane","team":"Banging Beavers","GP":5,"G":0,"A":4,"PTS":4,"PPG":0.8,"GPG":0.0,"APG":0.8,"tier":"C1","rank_pts":200},{"name":"Brian Bellamy","team":"9th Liners","GP":6,"G":0,"A":4,"PTS":4,"PPG":0.67,"GPG":0.0,"APG":0.67,"tier":"D","rank_pts":201},{"name":"Matthew Braun","team":"AM Lumber","GP":6,"G":0,"A":4,"PTS":4,"PPG":0.67,"GPG":0.0,"APG":0.67,"tier":"C3","rank_pts":202},{"name":"Kyler MacNeil","team":"Mighty Drunks","GP":1,"G":3,"A":0,"PTS":3,"PPG":3.0,"GPG":3.0,"APG":0.0,"tier":"C1","rank_pts":203},{"name":"Shane O'Hanlon","team":"Hellfish","GP":4,"G":3,"A":0,"PTS":3,"PPG":0.75,"GPG":0.75,"APG":0.0,"tier":"C3","rank_pts":204},{"name":"Ben Davies","team":"Rangers","GP":5,"G":3,"A":0,"PTS":3,"PPG":0.6,"GPG":0.6,"APG":0.0,"tier":"C3","rank_pts":205},{"name":"Darius Kondrotas","team":"Precision Markings","GP":3,"G":2,"A":1,"PTS":3,"PPG":1.0,"GPG":0.67,"APG":0.33,"tier":"B","rank_pts":206},{"name":"Riley Fortner","team":"Tigers","GP":3,"G":2,"A":1,"PTS":3,"PPG":1.0,"GPG":0.67,"APG":0.33,"tier":"D","rank_pts":207},{"name":"Thomas Scott","team":"Rangers","GP":3,"G":2,"A":1,"PTS":3,"PPG":1.0,"GPG":0.67,"APG":0.33,"tier":"C3","rank_pts":208},{"name":"Alex Braithwaite","team":"Chiefs","GP":4,"G":2,"A":1,"PTS":3,"PPG":0.75,"GPG":0.5,"APG":0.25,"tier":"C2","rank_pts":209},{"name":"Chris Blanchette","team":"Bukk Hockey","GP":4,"G":2,"A":1,"PTS":3,"PPG":0.75,"GPG":0.5,"APG":0.25,"tier":"C3","rank_pts":210},{"name":"Connor McGregor","team":"Busch Leaguers","GP":4,"G":2,"A":1,"PTS":3,"PPG":0.75,"GPG":0.5,"APG":0.25,"tier":"C1","rank_pts":211},{"name":"Patrick Arnold","team":"Wingmen","GP":4,"G":2,"A":1,"PTS":3,"PPG":0.75,"GPG":0.5,"APG":0.25,"tier":"C2","rank_pts":212},{"name":"Wesley Cyr","team":"Wingmen","GP":4,"G":2,"A":1,"PTS":3,"PPG":0.75,"GPG":0.5,"APG":0.25,"tier":"C2","rank_pts":213},{"name":"Xander Koutoulas","team":"Bengals","GP":4,"G":2,"A":1,"PTS":3,"PPG":0.75,"GPG":0.5,"APG":0.25,"tier":"D","rank_pts":214},{"name":"Justin Hansen","team":"Swamp Donkeys","GP":5,"G":2,"A":1,"PTS":3,"PPG":0.6,"GPG":0.4,"APG":0.2,"tier":"B","rank_pts":215},{"name":"Liam Cochrane","team":"Banging Beavers","GP":5,"G":2,"A":1,"PTS":3,"PPG":0.6,"GPG":0.4,"APG":0.2,"tier":"C1","rank_pts":216},{"name":"Matt VanBeek","team":"Hellfish","GP":5,"G":2,"A":1,"PTS":3,"PPG":0.6,"GPG":0.4,"APG":0.2,"tier":"C3","rank_pts":217},{"name":"Scott Bray","team":"Pinestone","GP":5,"G":2,"A":1,"PTS":3,"PPG":0.6,"GPG":0.4,"APG":0.2,"tier":"C2","rank_pts":218},{"name":"Wil Evenhuis","team":"Canadian Club","GP":6,"G":2,"A":1,"PTS":3,"PPG":0.5,"GPG":0.33,"APG":0.17,"tier":"D","rank_pts":219},{"name":"Richard Mulder","team":"Mechanics","GP":2,"G":1,"A":2,"PTS":3,"PPG":1.5,"GPG":0.5,"APG":1.0,"tier":"C2","rank_pts":220},{"name":"Tanner Mayne","team":"Sparks","GP":2,"G":1,"A":2,"PTS":3,"PPG":1.5,"GPG":0.5,"APG":1.0,"tier":"B","rank_pts":221},{"name":"Carter Stephenson","team":"Whiskey Dekes","GP":3,"G":1,"A":2,"PTS":3,"PPG":1.0,"GPG":0.33,"APG":0.67,"tier":"C2","rank_pts":222},{"name":"Duncan McIlwee","team":"Busch Leaguers","GP":3,"G":1,"A":2,"PTS":3,"PPG":1.0,"GPG":0.33,"APG":0.67,"tier":"C1","rank_pts":223},{"name":"Jack Healey","team":"Tigers","GP":3,"G":1,"A":2,"PTS":3,"PPG":1.0,"GPG":0.33,"APG":0.67,"tier":"D","rank_pts":224},{"name":"Owen Sandke","team":"Hellfish","GP":3,"G":1,"A":2,"PTS":3,"PPG":1.0,"GPG":0.33,"APG":0.67,"tier":"C3","rank_pts":225},{"name":"Stefano Caringi","team":"Royals","GP":3,"G":1,"A":2,"PTS":3,"PPG":1.0,"GPG":0.33,"APG":0.67,"tier":"D","rank_pts":226},{"name":"David Tomlinson","team":"Sparks","GP":4,"G":1,"A":2,"PTS":3,"PPG":0.75,"GPG":0.25,"APG":0.5,"tier":"B","rank_pts":227},{"name":"Jake Heenan","team":"Chiefs","GP":4,"G":1,"A":2,"PTS":3,"PPG":0.75,"GPG":0.25,"APG":0.5,"tier":"C2","rank_pts":228},{"name":"Marty Garner","team":"You People","GP":4,"G":1,"A":2,"PTS":3,"PPG":0.75,"GPG":0.25,"APG":0.5,"tier":"D","rank_pts":229},{"name":"Ryan Williams","team":"Parking Lot Kings","GP":4,"G":1,"A":2,"PTS":3,"PPG":0.75,"GPG":0.25,"APG":0.5,"tier":"D","rank_pts":230},{"name":"Ryerson Marshall","team":"Dangle Berries","GP":4,"G":1,"A":2,"PTS":3,"PPG":0.75,"GPG":0.25,"APG":0.5,"tier":"C1","rank_pts":231},{"name":"Brendan Viktil","team":"Swamp Donkeys","GP":5,"G":1,"A":2,"PTS":3,"PPG":0.6,"GPG":0.2,"APG":0.4,"tier":"B","rank_pts":232},{"name":"David Penny","team":"Whiskey Dekes","GP":5,"G":1,"A":2,"PTS":3,"PPG":0.6,"GPG":0.2,"APG":0.4,"tier":"C2","rank_pts":233},{"name":"Hayden Clingen","team":"AM Lumber","GP":5,"G":1,"A":2,"PTS":3,"PPG":0.6,"GPG":0.2,"APG":0.4,"tier":"C3","rank_pts":234},{"name":"Jay Anderson","team":"Wingmen","GP":5,"G":1,"A":2,"PTS":3,"PPG":0.6,"GPG":0.2,"APG":0.4,"tier":"C2","rank_pts":235},{"name":"Mike Hansen","team":"9th Liners","GP":5,"G":1,"A":2,"PTS":3,"PPG":0.6,"GPG":0.2,"APG":0.4,"tier":"D","rank_pts":236},{"name":"Sam Galezo-Cain","team":"Goonies","GP":5,"G":1,"A":2,"PTS":3,"PPG":0.6,"GPG":0.2,"APG":0.4,"tier":"D","rank_pts":237},{"name":"Tyler Catherwood","team":"Banging Beavers","GP":5,"G":1,"A":2,"PTS":3,"PPG":0.6,"GPG":0.2,"APG":0.4,"tier":"C1","rank_pts":238},{"name":"Tyler Pope","team":"AM Lumber","GP":5,"G":1,"A":2,"PTS":3,"PPG":0.6,"GPG":0.2,"APG":0.4,"tier":"C3","rank_pts":239},{"name":"Ben Crawford","team":"Whiskey Dekes","GP":6,"G":1,"A":2,"PTS":3,"PPG":0.5,"GPG":0.17,"APG":0.33,"tier":"C2","rank_pts":240},{"name":"Jarrett Vanderpost","team":"Rangers","GP":6,"G":1,"A":2,"PTS":3,"PPG":0.5,"GPG":0.17,"APG":0.33,"tier":"C3","rank_pts":241},{"name":"Jeffery Oram","team":"Bukk Hockey","GP":6,"G":1,"A":2,"PTS":3,"PPG":0.5,"GPG":0.17,"APG":0.33,"tier":"C3","rank_pts":242},{"name":"Josh Otten","team":"Whiskey Dekes","GP":6,"G":1,"A":2,"PTS":3,"PPG":0.5,"GPG":0.17,"APG":0.33,"tier":"C2","rank_pts":243},{"name":"Justin Storseth","team":"Chiefs","GP":6,"G":1,"A":2,"PTS":3,"PPG":0.5,"GPG":0.17,"APG":0.33,"tier":"C2","rank_pts":244},{"name":"Shane Hearn","team":"Legends","GP":6,"G":1,"A":2,"PTS":3,"PPG":0.5,"GPG":0.17,"APG":0.33,"tier":"C3","rank_pts":245},{"name":"Thomas Maw","team":"Legends","GP":6,"G":1,"A":2,"PTS":3,"PPG":0.5,"GPG":0.17,"APG":0.33,"tier":"C3","rank_pts":246},{"name":"Ben Painter","team":"Healthy Scratches","GP":3,"G":0,"A":3,"PTS":3,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"B","rank_pts":247},{"name":"Blair Houston","team":"Dangle Berries","GP":3,"G":0,"A":3,"PTS":3,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C1","rank_pts":248},{"name":"Gage Polhill","team":"Precision Markings","GP":3,"G":0,"A":3,"PTS":3,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"B","rank_pts":249},{"name":"Ian McQueen","team":"Pinestone","GP":3,"G":0,"A":3,"PTS":3,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C2","rank_pts":250},{"name":"Bryan Higgins","team":"Bandits","GP":4,"G":0,"A":3,"PTS":3,"PPG":0.75,"GPG":0.0,"APG":0.75,"tier":"B","rank_pts":251},{"name":"John Jr Horan","team":"Kraken Beers","GP":4,"G":0,"A":3,"PTS":3,"PPG":0.75,"GPG":0.0,"APG":0.75,"tier":"C3","rank_pts":252},{"name":"Ryan Clark","team":"Wingmen","GP":4,"G":0,"A":3,"PTS":3,"PPG":0.75,"GPG":0.0,"APG":0.75,"tier":"C2","rank_pts":253},{"name":"Zach Braithwaite","team":"Chiefs","GP":4,"G":0,"A":3,"PTS":3,"PPG":0.75,"GPG":0.0,"APG":0.75,"tier":"C2","rank_pts":254},{"name":"Andrew Curran","team":"Bandits","GP":5,"G":0,"A":3,"PTS":3,"PPG":0.6,"GPG":0.0,"APG":0.6,"tier":"B","rank_pts":255},{"name":"Christian Stanoev","team":"Busch Leaguers","GP":5,"G":0,"A":3,"PTS":3,"PPG":0.6,"GPG":0.0,"APG":0.6,"tier":"C1","rank_pts":256},{"name":"Mike Rix","team":"Canadian Club","GP":5,"G":0,"A":3,"PTS":3,"PPG":0.6,"GPG":0.0,"APG":0.6,"tier":"D","rank_pts":257},{"name":"Myles Douglas","team":"Hellfish","GP":5,"G":0,"A":3,"PTS":3,"PPG":0.6,"GPG":0.0,"APG":0.6,"tier":"C3","rank_pts":258},{"name":"Peter Polak","team":"Canadian Club","GP":5,"G":0,"A":3,"PTS":3,"PPG":0.6,"GPG":0.0,"APG":0.6,"tier":"D","rank_pts":259},{"name":"Kc Fieldhouse","team":"Hellfish","GP":6,"G":0,"A":3,"PTS":3,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C3","rank_pts":260},{"name":"Mark Piccolo","team":"Wingmen","GP":6,"G":0,"A":3,"PTS":3,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C2","rank_pts":261},{"name":"Tyler Kennedy","team":"Lager Lineup","GP":6,"G":0,"A":3,"PTS":3,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C1","rank_pts":262},{"name":"Dan Berek","team":"Dusty Dimes","GP":7,"G":0,"A":3,"PTS":3,"PPG":0.43,"GPG":0.0,"APG":0.43,"tier":"B","rank_pts":263},{"name":"Nick Stella","team":"Swamp Donkeys","GP":7,"G":0,"A":3,"PTS":3,"PPG":0.43,"GPG":0.0,"APG":0.43,"tier":"B","rank_pts":264},{"name":"Aaron Schrank","team":"Precision Markings","GP":3,"G":2,"A":0,"PTS":2,"PPG":0.67,"GPG":0.67,"APG":0.0,"tier":"B","rank_pts":265},{"name":"Jordan Lundberg","team":"Bukk Hockey","GP":3,"G":2,"A":0,"PTS":2,"PPG":0.67,"GPG":0.67,"APG":0.0,"tier":"C3","rank_pts":266},{"name":"Will Ferguson","team":"Dusty Dimes","GP":4,"G":2,"A":0,"PTS":2,"PPG":0.5,"GPG":0.5,"APG":0.0,"tier":"B","rank_pts":267},{"name":"Julian McCarthy","team":"Healthy Scratches","GP":1,"G":1,"A":1,"PTS":2,"PPG":2.0,"GPG":1.0,"APG":1.0,"tier":"B","rank_pts":268},{"name":"Blake Deremo","team":"Tigers","GP":2,"G":1,"A":1,"PTS":2,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"D","rank_pts":269},{"name":"Jake Banner","team":"Rangers","GP":2,"G":1,"A":1,"PTS":2,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"C3","rank_pts":270},{"name":"Mitchell Franke","team":"You People","GP":2,"G":1,"A":1,"PTS":2,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"D","rank_pts":271},{"name":"Noah Lovett","team":"Mighty Drunks","GP":2,"G":1,"A":1,"PTS":2,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"C1","rank_pts":272},{"name":"Phelan Campbell","team":"Mechanics","GP":2,"G":1,"A":1,"PTS":2,"PPG":1.0,"GPG":0.5,"APG":0.5,"tier":"C2","rank_pts":273},{"name":"Brandon Stratton","team":"Sparks","GP":3,"G":1,"A":1,"PTS":2,"PPG":0.67,"GPG":0.33,"APG":0.33,"tier":"B","rank_pts":274},{"name":"Greg O'Connor","team":"Wingmen","GP":3,"G":1,"A":1,"PTS":2,"PPG":0.67,"GPG":0.33,"APG":0.33,"tier":"C2","rank_pts":275},{"name":"Braden Painter","team":"Healthy Scratches","GP":4,"G":1,"A":1,"PTS":2,"PPG":0.5,"GPG":0.25,"APG":0.25,"tier":"B","rank_pts":276},{"name":"Brayden Trace","team":"Bukk Hockey","GP":4,"G":1,"A":1,"PTS":2,"PPG":0.5,"GPG":0.25,"APG":0.25,"tier":"C3","rank_pts":277},{"name":"Don Mclean","team":"Goonies","GP":4,"G":1,"A":1,"PTS":2,"PPG":0.5,"GPG":0.25,"APG":0.25,"tier":"D","rank_pts":278},{"name":"Jack Blowes","team":"Mighty Drunks","GP":4,"G":1,"A":1,"PTS":2,"PPG":0.5,"GPG":0.25,"APG":0.25,"tier":"C1","rank_pts":279},{"name":"Lucas Mckinley","team":"Precision Markings","GP":4,"G":1,"A":1,"PTS":2,"PPG":0.5,"GPG":0.25,"APG":0.25,"tier":"B","rank_pts":280},{"name":"Matthew De Angelis","team":"Sparks","GP":4,"G":1,"A":1,"PTS":2,"PPG":0.5,"GPG":0.25,"APG":0.25,"tier":"B","rank_pts":281},{"name":"Robert Tonks","team":"Kraken Beers","GP":4,"G":1,"A":1,"PTS":2,"PPG":0.5,"GPG":0.25,"APG":0.25,"tier":"C3","rank_pts":282},{"name":"Ryan Cranston","team":"Ontario Vipers","GP":4,"G":1,"A":1,"PTS":2,"PPG":0.5,"GPG":0.25,"APG":0.25,"tier":"D","rank_pts":283},{"name":"Aaron Pullen","team":"Bukk Hockey","GP":5,"G":1,"A":1,"PTS":2,"PPG":0.4,"GPG":0.2,"APG":0.2,"tier":"C3","rank_pts":284},{"name":"Brad Bailey","team":"Precision Markings","GP":5,"G":1,"A":1,"PTS":2,"PPG":0.4,"GPG":0.2,"APG":0.2,"tier":"B","rank_pts":285},{"name":"Brandon Scott","team":"9th Liners","GP":5,"G":1,"A":1,"PTS":2,"PPG":0.4,"GPG":0.2,"APG":0.2,"tier":"D","rank_pts":286},{"name":"Dave Kendell","team":"Mechanics","GP":5,"G":1,"A":1,"PTS":2,"PPG":0.4,"GPG":0.2,"APG":0.2,"tier":"C2","rank_pts":287},{"name":"Mackenzie Bridge","team":"AM Lumber","GP":5,"G":1,"A":1,"PTS":2,"PPG":0.4,"GPG":0.2,"APG":0.2,"tier":"C3","rank_pts":288},{"name":"Ryan Hastings","team":"Lager Lineup","GP":5,"G":1,"A":1,"PTS":2,"PPG":0.4,"GPG":0.2,"APG":0.2,"tier":"C1","rank_pts":289},{"name":"Todd Lewis","team":"Pinestone","GP":5,"G":1,"A":1,"PTS":2,"PPG":0.4,"GPG":0.2,"APG":0.2,"tier":"C2","rank_pts":290},{"name":"Tyler Clute","team":"Swamp Donkeys","GP":5,"G":1,"A":1,"PTS":2,"PPG":0.4,"GPG":0.2,"APG":0.2,"tier":"B","rank_pts":291},{"name":"Wesley Furlong","team":"Trash Pandas","GP":5,"G":1,"A":1,"PTS":2,"PPG":0.4,"GPG":0.2,"APG":0.2,"tier":"C2","rank_pts":292},{"name":"Cameron Moores","team":"Ontario Vipers","GP":6,"G":1,"A":1,"PTS":2,"PPG":0.33,"GPG":0.17,"APG":0.17,"tier":"D","rank_pts":293},{"name":"Justin Conti","team":"Swamp Donkeys","GP":6,"G":1,"A":1,"PTS":2,"PPG":0.33,"GPG":0.17,"APG":0.17,"tier":"B","rank_pts":294},{"name":"Kevin Mcmath","team":"Canadian Club","GP":6,"G":1,"A":1,"PTS":2,"PPG":0.33,"GPG":0.17,"APG":0.17,"tier":"D","rank_pts":295},{"name":"Mark Power","team":"9th Liners","GP":6,"G":1,"A":1,"PTS":2,"PPG":0.33,"GPG":0.17,"APG":0.17,"tier":"D","rank_pts":296},{"name":"Matt Houtby","team":"9th Liners","GP":6,"G":1,"A":1,"PTS":2,"PPG":0.33,"GPG":0.17,"APG":0.17,"tier":"D","rank_pts":297},{"name":"Rick Sowman","team":"Tigers","GP":6,"G":1,"A":1,"PTS":2,"PPG":0.33,"GPG":0.17,"APG":0.17,"tier":"D","rank_pts":298},{"name":"Riley Buffan","team":"Ontario Vipers","GP":6,"G":1,"A":1,"PTS":2,"PPG":0.33,"GPG":0.17,"APG":0.17,"tier":"D","rank_pts":299},{"name":"Brian Escott","team":"Dusty Dimes","GP":7,"G":1,"A":1,"PTS":2,"PPG":0.29,"GPG":0.14,"APG":0.14,"tier":"B","rank_pts":300},{"name":"Tanner Mills","team":"Trash Pandas","GP":7,"G":1,"A":1,"PTS":2,"PPG":0.29,"GPG":0.14,"APG":0.14,"tier":"C2","rank_pts":301},{"name":"Craig Speers","team":"Rangers","GP":1,"G":0,"A":2,"PTS":2,"PPG":2.0,"GPG":0.0,"APG":2.0,"tier":"C3","rank_pts":302},{"name":"Jack Richards","team":"Banging Beavers","GP":2,"G":0,"A":2,"PTS":2,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C1","rank_pts":303},{"name":"Jesse Stoddart","team":"Legends","GP":2,"G":0,"A":2,"PTS":2,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C3","rank_pts":304},{"name":"Nathan Tribble","team":"Mechanics","GP":2,"G":0,"A":2,"PTS":2,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C2","rank_pts":305},{"name":"Bill Stevens","team":"Bengals","GP":3,"G":0,"A":2,"PTS":2,"PPG":0.67,"GPG":0.0,"APG":0.67,"tier":"D","rank_pts":306},{"name":"Blake Mclean","team":"Goonies","GP":3,"G":0,"A":2,"PTS":2,"PPG":0.67,"GPG":0.0,"APG":0.67,"tier":"D","rank_pts":307},{"name":"Mike Crawford","team":"Hellfish","GP":3,"G":0,"A":2,"PTS":2,"PPG":0.67,"GPG":0.0,"APG":0.67,"tier":"C3","rank_pts":308},{"name":"Stuart Burdett","team":"Swamp Donkeys","GP":3,"G":0,"A":2,"PTS":2,"PPG":0.67,"GPG":0.0,"APG":0.67,"tier":"B","rank_pts":309},{"name":"Tony Alderdice","team":"Canadian Club","GP":3,"G":0,"A":2,"PTS":2,"PPG":0.67,"GPG":0.0,"APG":0.67,"tier":"D","rank_pts":310},{"name":"Will Payne","team":"Rangers","GP":3,"G":0,"A":2,"PTS":2,"PPG":0.67,"GPG":0.0,"APG":0.67,"tier":"C3","rank_pts":311},{"name":"Alec Pitocco","team":"Rangers","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C3","rank_pts":312},{"name":"Danny Sproule","team":"Lager Lineup","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C1","rank_pts":313},{"name":"Darcy Tainsh","team":"Dusty Dimes","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"B","rank_pts":314},{"name":"Dylan McDonald","team":"Trash Pandas","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C2","rank_pts":315},{"name":"Enrico Grande","team":"Lager Lineup","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C1","rank_pts":316},{"name":"Jeff McKenzie","team":"Parking Lot Kings","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"D","rank_pts":317},{"name":"Jeremy Wells","team":"Sparks","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"B","rank_pts":318},{"name":"Michael Maschmann","team":"Ontario Vipers","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"D","rank_pts":319},{"name":"Scott Roach","team":"Wingmen","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C2","rank_pts":320},{"name":"Sean Connor","team":"Legends","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C3","rank_pts":321},{"name":"Tim MacLeod","team":"Legends","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C3","rank_pts":322},{"name":"Wayne Brett","team":"Pinestone","GP":4,"G":0,"A":2,"PTS":2,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C2","rank_pts":323},{"name":"Gordon Chalmers","team":"Tigers","GP":5,"G":0,"A":2,"PTS":2,"PPG":0.4,"GPG":0.0,"APG":0.4,"tier":"D","rank_pts":324},{"name":"James Wiseman","team":"Dangle Berries","GP":5,"G":0,"A":2,"PTS":2,"PPG":0.4,"GPG":0.0,"APG":0.4,"tier":"C1","rank_pts":325},{"name":"Jeff Michael","team":"Whiskey Dekes","GP":5,"G":0,"A":2,"PTS":2,"PPG":0.4,"GPG":0.0,"APG":0.4,"tier":"C2","rank_pts":326},{"name":"Joel Turgeon","team":"Tigers","GP":5,"G":0,"A":2,"PTS":2,"PPG":0.4,"GPG":0.0,"APG":0.4,"tier":"D","rank_pts":327},{"name":"Kyle Sickinger","team":"Precision Markings","GP":5,"G":0,"A":2,"PTS":2,"PPG":0.4,"GPG":0.0,"APG":0.4,"tier":"B","rank_pts":328},{"name":"Matthew Latham","team":"Goonies","GP":5,"G":0,"A":2,"PTS":2,"PPG":0.4,"GPG":0.0,"APG":0.4,"tier":"D","rank_pts":329},{"name":"Paul Hynes","team":"Wingmen","GP":5,"G":0,"A":2,"PTS":2,"PPG":0.4,"GPG":0.0,"APG":0.4,"tier":"C2","rank_pts":330},{"name":"Will Young","team":"Bandits","GP":5,"G":0,"A":2,"PTS":2,"PPG":0.4,"GPG":0.0,"APG":0.4,"tier":"B","rank_pts":331},{"name":"Zack Michael","team":"Whiskey Dekes","GP":5,"G":0,"A":2,"PTS":2,"PPG":0.4,"GPG":0.0,"APG":0.4,"tier":"C2","rank_pts":332},{"name":"Cody Symes","team":"Sparks","GP":6,"G":0,"A":2,"PTS":2,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"B","rank_pts":333},{"name":"Jonah Majewski","team":"AM Lumber","GP":6,"G":0,"A":2,"PTS":2,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"C3","rank_pts":334},{"name":"Matthew Stacey","team":"You People","GP":6,"G":0,"A":2,"PTS":2,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"D","rank_pts":335},{"name":"Nathan Kuy","team":"Goonies","GP":6,"G":0,"A":2,"PTS":2,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"D","rank_pts":336},{"name":"Steven Thibideau","team":"Bukk Hockey","GP":6,"G":0,"A":2,"PTS":2,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"C3","rank_pts":337},{"name":"Ben Ferguson","team":"Dusty Dimes","GP":7,"G":0,"A":2,"PTS":2,"PPG":0.29,"GPG":0.0,"APG":0.29,"tier":"B","rank_pts":338},{"name":"Mac Stewart","team":"Trash Pandas","GP":7,"G":0,"A":2,"PTS":2,"PPG":0.29,"GPG":0.0,"APG":0.29,"tier":"C2","rank_pts":339},{"name":"Alex Diamantakos","team":"Mechanics","GP":1,"G":1,"A":0,"PTS":1,"PPG":1.0,"GPG":1.0,"APG":0.0,"tier":"C2","rank_pts":340},{"name":"Shane Ainsley","team":"Wingmen","GP":1,"G":1,"A":0,"PTS":1,"PPG":1.0,"GPG":1.0,"APG":0.0,"tier":"C2","rank_pts":341},{"name":"Danyon Arnold","team":"Dangle Berries","GP":2,"G":1,"A":0,"PTS":1,"PPG":0.5,"GPG":0.5,"APG":0.0,"tier":"C1","rank_pts":342},{"name":"Cody Burgess","team":"Ontario Vipers","GP":3,"G":1,"A":0,"PTS":1,"PPG":0.33,"GPG":0.33,"APG":0.0,"tier":"D","rank_pts":343},{"name":"Kurt Kumm","team":"9th Liners","GP":3,"G":1,"A":0,"PTS":1,"PPG":0.33,"GPG":0.33,"APG":0.0,"tier":"D","rank_pts":344},{"name":"Brad Fildey","team":"Bukk Hockey","GP":4,"G":1,"A":0,"PTS":1,"PPG":0.25,"GPG":0.25,"APG":0.0,"tier":"C3","rank_pts":345},{"name":"Duane McWilliams","team":"Legends","GP":4,"G":1,"A":0,"PTS":1,"PPG":0.25,"GPG":0.25,"APG":0.0,"tier":"C3","rank_pts":346},{"name":"Jared Majewski","team":"AM Lumber","GP":4,"G":1,"A":0,"PTS":1,"PPG":0.25,"GPG":0.25,"APG":0.0,"tier":"C3","rank_pts":347},{"name":"Matt Mcdonald","team":"Chiefs","GP":4,"G":1,"A":0,"PTS":1,"PPG":0.25,"GPG":0.25,"APG":0.0,"tier":"C2","rank_pts":348},{"name":"Nick Daurio","team":"Parking Lot Kings","GP":4,"G":1,"A":0,"PTS":1,"PPG":0.25,"GPG":0.25,"APG":0.0,"tier":"D","rank_pts":349},{"name":"Scott Gunn","team":"Hellfish","GP":4,"G":1,"A":0,"PTS":1,"PPG":0.25,"GPG":0.25,"APG":0.0,"tier":"C3","rank_pts":350},{"name":"Andre Bertrand","team":"Ontario Vipers","GP":5,"G":1,"A":0,"PTS":1,"PPG":0.2,"GPG":0.2,"APG":0.0,"tier":"D","rank_pts":351},{"name":"Justin Michitsch","team":"Busch Leaguers","GP":5,"G":1,"A":0,"PTS":1,"PPG":0.2,"GPG":0.2,"APG":0.0,"tier":"C1","rank_pts":352},{"name":"Matthew Iacobellis","team":"Trash Pandas","GP":5,"G":1,"A":0,"PTS":1,"PPG":0.2,"GPG":0.2,"APG":0.0,"tier":"C2","rank_pts":353},{"name":"Gabriel Leal","team":"Bengals","GP":6,"G":1,"A":0,"PTS":1,"PPG":0.17,"GPG":0.17,"APG":0.0,"tier":"D","rank_pts":354},{"name":"Zach Berek","team":"Dusty Dimes","GP":6,"G":1,"A":0,"PTS":1,"PPG":0.17,"GPG":0.17,"APG":0.0,"tier":"B","rank_pts":355},{"name":"Brody Bergermann","team":"Mighty Drunks","GP":1,"G":0,"A":1,"PTS":1,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"C1","rank_pts":356},{"name":"Colin Bird","team":"Bengals","GP":1,"G":0,"A":1,"PTS":1,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"D","rank_pts":357},{"name":"Sam Layard","team":"You People","GP":1,"G":0,"A":1,"PTS":1,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"D","rank_pts":358},{"name":"Wesley Hennessy","team":"Tigers","GP":1,"G":0,"A":1,"PTS":1,"PPG":1.0,"GPG":0.0,"APG":1.0,"tier":"D","rank_pts":359},{"name":"Ashton Alexander","team":"Ontario Vipers","GP":2,"G":0,"A":1,"PTS":1,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"D","rank_pts":360},{"name":"Brad Pretty","team":"Parking Lot Kings","GP":2,"G":0,"A":1,"PTS":1,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"D","rank_pts":361},{"name":"Daniel Pickering","team":"Sparks","GP":2,"G":0,"A":1,"PTS":1,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"B","rank_pts":362},{"name":"Eric Diamantakos","team":"Mechanics","GP":2,"G":0,"A":1,"PTS":1,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C2","rank_pts":363},{"name":"Mattias Cook","team":"Mighty Drunks","GP":2,"G":0,"A":1,"PTS":1,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"C1","rank_pts":364},{"name":"Mike Burns","team":"Parking Lot Kings","GP":2,"G":0,"A":1,"PTS":1,"PPG":0.5,"GPG":0.0,"APG":0.5,"tier":"D","rank_pts":365},{"name":"Austin Mcdowell","team":"You People","GP":3,"G":0,"A":1,"PTS":1,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"D","rank_pts":366},{"name":"Dan Bodnar","team":"Mechanics","GP":3,"G":0,"A":1,"PTS":1,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"C2","rank_pts":367},{"name":"Errick Evenhuis","team":"Lager Lineup","GP":3,"G":0,"A":1,"PTS":1,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"C1","rank_pts":368},{"name":"Jacob Belanger","team":"Mighty Drunks","GP":3,"G":0,"A":1,"PTS":1,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"C1","rank_pts":369},{"name":"Jeff Tennant","team":"Hellfish","GP":3,"G":0,"A":1,"PTS":1,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"C3","rank_pts":370},{"name":"Mitchell MacIntyre","team":"Chiefs","GP":3,"G":0,"A":1,"PTS":1,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"C2","rank_pts":371},{"name":"Ryan Adams","team":"You People","GP":3,"G":0,"A":1,"PTS":1,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"D","rank_pts":372},{"name":"Scott Simpson","team":"Parking Lot Kings","GP":3,"G":0,"A":1,"PTS":1,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"D","rank_pts":373},{"name":"Sean Swietlinski","team":"Parking Lot Kings","GP":3,"G":0,"A":1,"PTS":1,"PPG":0.33,"GPG":0.0,"APG":0.33,"tier":"D","rank_pts":374},{"name":"Andrew Leonard","team":"Hellfish","GP":4,"G":0,"A":1,"PTS":1,"PPG":0.25,"GPG":0.0,"APG":0.25,"tier":"C3","rank_pts":375},{"name":"Blair Elen","team":"Dusty Dimes","GP":4,"G":0,"A":1,"PTS":1,"PPG":0.25,"GPG":0.0,"APG":0.25,"tier":"B","rank_pts":376},{"name":"Chayse Nicholls","team":"Royals","GP":4,"G":0,"A":1,"PTS":1,"PPG":0.25,"GPG":0.0,"APG":0.25,"tier":"D","rank_pts":377},{"name":"Jacob Prim","team":"Whiskey Dekes","GP":4,"G":0,"A":1,"PTS":1,"PPG":0.25,"GPG":0.0,"APG":0.25,"tier":"C2","rank_pts":378},{"name":"Jeremy Outopoulos","team":"AM Lumber","GP":4,"G":0,"A":1,"PTS":1,"PPG":0.25,"GPG":0.0,"APG":0.25,"tier":"C3","rank_pts":379},{"name":"Jon Chamberlain","team":"Goal Diggers","GP":4,"G":0,"A":1,"PTS":1,"PPG":0.25,"GPG":0.0,"APG":0.25,"tier":"C1","rank_pts":380},{"name":"Marco Iampieri","team":"Dangle Berries","GP":4,"G":0,"A":1,"PTS":1,"PPG":0.25,"GPG":0.0,"APG":0.25,"tier":"C1","rank_pts":381},{"name":"Matt Duncan","team":"Trash Pandas","GP":4,"G":0,"A":1,"PTS":1,"PPG":0.25,"GPG":0.0,"APG":0.25,"tier":"C2","rank_pts":382},{"name":"Will Smith","team":"Royals","GP":4,"G":0,"A":1,"PTS":1,"PPG":0.25,"GPG":0.0,"APG":0.25,"tier":"D","rank_pts":383},{"name":"Aaron Houston","team":"Dangle Berries","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C1","rank_pts":384},{"name":"Austin Chalmers","team":"Royals","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"D","rank_pts":385},{"name":"Brett Simpson","team":"Ontario Vipers","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"D","rank_pts":386},{"name":"Brian Lee","team":"Canadian Club","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"D","rank_pts":387},{"name":"Colter Jones","team":"Lager Lineup","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C1","rank_pts":388},{"name":"Ethan Kennard","team":"Whiskey Dekes","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C2","rank_pts":389},{"name":"Jack Wilson","team":"Swamp Donkeys","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"B","rank_pts":390},{"name":"James Edison","team":"Hellfish","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C3","rank_pts":391},{"name":"Jamie Van Dyke","team":"Hellfish","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C3","rank_pts":392},{"name":"Kyle Mcgrath","team":"Chiefs","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C2","rank_pts":393},{"name":"Luke Forbes","team":"Goal Diggers","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C1","rank_pts":394},{"name":"Matthew Messerer","team":"Ontario Vipers","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"D","rank_pts":395},{"name":"Merrick Dennis","team":"Healthy Scratches","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"B","rank_pts":396},{"name":"Michael Blakely-Bazinet","team":"Bengals","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"D","rank_pts":397},{"name":"Nick Brake","team":"Hellfish","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C3","rank_pts":398},{"name":"Niko Hoogeveen","team":"Precision Markings","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"B","rank_pts":399},{"name":"Scout Gudgeon Joubert","team":"Chiefs","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C2","rank_pts":400},{"name":"Trevor Mccreary","team":"Bengals","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"D","rank_pts":401},{"name":"Tristan Rose","team":"Dangle Berries","GP":5,"G":0,"A":1,"PTS":1,"PPG":0.2,"GPG":0.0,"APG":0.2,"tier":"C1","rank_pts":402},{"name":"Cory Hunter","team":"Trash Pandas","GP":6,"G":0,"A":1,"PTS":1,"PPG":0.17,"GPG":0.0,"APG":0.17,"tier":"C2","rank_pts":403},{"name":"Emmerson McCarthy","team":"You People","GP":6,"G":0,"A":1,"PTS":1,"PPG":0.17,"GPG":0.0,"APG":0.17,"tier":"D","rank_pts":404},{"name":"Eric Sega","team":"Ontario Vipers","GP":6,"G":0,"A":1,"PTS":1,"PPG":0.17,"GPG":0.0,"APG":0.17,"tier":"D","rank_pts":405},{"name":"Haylan Riley","team":"Bengals","GP":6,"G":0,"A":1,"PTS":1,"PPG":0.17,"GPG":0.0,"APG":0.17,"tier":"D","rank_pts":406},{"name":"Jon Yardy","team":"Ontario Vipers","GP":6,"G":0,"A":1,"PTS":1,"PPG":0.17,"GPG":0.0,"APG":0.17,"tier":"D","rank_pts":407},{"name":"Logan Shaw","team":"Dusty Dimes","GP":6,"G":0,"A":1,"PTS":1,"PPG":0.17,"GPG":0.0,"APG":0.17,"tier":"B","rank_pts":408},{"name":"Nick McMath","team":"Dusty Dimes","GP":6,"G":0,"A":1,"PTS":1,"PPG":0.17,"GPG":0.0,"APG":0.17,"tier":"B","rank_pts":409},{"name":"Noah Bontinen","team":"Royals","GP":6,"G":0,"A":1,"PTS":1,"PPG":0.17,"GPG":0.0,"APG":0.17,"tier":"D","rank_pts":410},{"name":"Steve Schrank","team":"Parking Lot Kings","GP":6,"G":0,"A":1,"PTS":1,"PPG":0.17,"GPG":0.0,"APG":0.17,"tier":"D","rank_pts":411},{"name":"Jonathon Harris","team":"Trash Pandas","GP":7,"G":0,"A":1,"PTS":1,"PPG":0.14,"GPG":0.0,"APG":0.14,"tier":"C2","rank_pts":412},{"name":"Bobby Croft","team":"Rangers","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":413},{"name":"Bradley Diceman","team":"Busch Leaguers","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":414},{"name":"Bradley Diceman","team":"Kraken Beers","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":415},{"name":"Cody Polhill","team":"Precision Markings","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":416},{"name":"Cooper Martin","team":"Ontario Vipers","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":417},{"name":"Daniel Mcdonald","team":"Trash Pandas","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":418},{"name":"Ethan Graham","team":"Lager Lineup","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":419},{"name":"Ian McClure","team":"You People","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":420},{"name":"Jack Healey","team":"Trash Pandas","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":421},{"name":"Jody Vroom","team":"9th Liners","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":422},{"name":"Kyle Parker","team":"Busch Leaguers","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":423},{"name":"Matt Ross","team":"Kraken Beers","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":424},{"name":"Michael Di Cristo","team":"Ontario Vipers","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":425},{"name":"Mike Nosella","team":"Mechanics","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":426},{"name":"Troy Barss","team":"Precision Markings","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":427},{"name":"Tyler Chapman","team":"Sparks","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":428},{"name":"Will Cushnaghan","team":"Hellfish","GP":0,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":429},{"name":"Anthony Briand","team":"Dangle Berries","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":430},{"name":"Cael Mclean","team":"Legends","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":431},{"name":"Chris Jones","team":"Canadian Club","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":432},{"name":"Colton Halliday","team":"Kraken Beers","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":433},{"name":"Daniel McDonald","team":"Ontario Vipers","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":434},{"name":"Jeff Regan","team":"Royals","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":435},{"name":"Kris Upton","team":"Mighty Drunks","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":436},{"name":"Matt Bertucca","team":"Goal Diggers","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":437},{"name":"Mike Bressor","team":"Pinestone","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":438},{"name":"Mike Kriegizas","team":"Rangers","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":439},{"name":"Quentin Le Grand","team":"Hellfish","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":440},{"name":"Ryan Gauld","team":"Wingmen","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":441},{"name":"Sean Lavin","team":"Pinestone","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":442},{"name":"Shawn Gilpin","team":"9th Liners","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":443},{"name":"Wade Stephens","team":"Goal Diggers","GP":1,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":444},{"name":"Bill Dunlop","team":"Pinestone","GP":2,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":445},{"name":"Brett Braithwaite","team":"Chiefs","GP":2,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":446},{"name":"Brook Laver","team":"Sparks","GP":2,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":447},{"name":"Colter Jones","team":"Canadian Club","GP":2,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":448},{"name":"Dave Reid","team":"Parking Lot Kings","GP":2,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":449},{"name":"Dean Patten","team":"Tigers","GP":2,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":450},{"name":"Mark Thomson","team":"Kraken Beers","GP":2,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":451},{"name":"Ryan McCue","team":"Pinestone","GP":2,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":452},{"name":"Shawn Cormier","team":"9th Liners","GP":2,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":453},{"name":"Adam Spence","team":"Dusty Dimes","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":454},{"name":"Ben Wallace","team":"Goal Diggers","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":455},{"name":"Brad Norman","team":"You People","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":456},{"name":"Cameron Cox","team":"Chiefs","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":457},{"name":"Daniel Charboneau","team":"Mechanics","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":458},{"name":"Daniel Hogan","team":"Busch Leaguers","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":459},{"name":"Gary Bagot","team":"Hellfish","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":460},{"name":"Gavin Manuel","team":"Bengals","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":461},{"name":"Graham Low","team":"AM Lumber","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":462},{"name":"Jacob Marshall","team":"Dangle Berries","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":463},{"name":"John Sr Horan","team":"Kraken Beers","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":464},{"name":"Kyle Welsh","team":"Kraken Beers","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":465},{"name":"Matt Maschmann","team":"Ontario Vipers","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":466},{"name":"Matt McSwiggan","team":"Bengals","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":467},{"name":"Michael Fess","team":"9th Liners","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":468},{"name":"Mike Dawkins","team":"9th Liners","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":469},{"name":"Mitchell Middlebro","team":"Goal Diggers","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":470},{"name":"Nick Colavecchia","team":"Chiefs","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":471},{"name":"Noah McGrath","team":"Mighty Drunks","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":472},{"name":"Will Major","team":"Swamp Donkeys","GP":3,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":473},{"name":"Andrew Wagner","team":"Goal Diggers","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":474},{"name":"Austin Rumble","team":"Goal Diggers","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":475},{"name":"Bryan Holder","team":"Bengals","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":476},{"name":"Carson Chiasson","team":"Mighty Drunks","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":477},{"name":"Darick Sowman","team":"Bengals","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":478},{"name":"Davin Shaw","team":"Swamp Donkeys","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":479},{"name":"Devin MacLachlan","team":"Bengals","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":480},{"name":"Drake Aldred","team":"Rangers","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":481},{"name":"Gordon Dickson","team":"Bukk Hockey","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":482},{"name":"Hayden Adam","team":"Goonies","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":483},{"name":"Jameson Tunstall","team":"Goal Diggers","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":484},{"name":"Jason Hiles","team":"Pinestone","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":485},{"name":"Jordan Leamen","team":"Sparks","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":486},{"name":"Josh Van Kuik","team":"Legends","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":487},{"name":"Kyle Storms","team":"Ontario Vipers","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":488},{"name":"Owen Curnew","team":"9th Liners","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":489},{"name":"Quinn Big Canoe","team":"Banging Beavers","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":490},{"name":"Ryan Clark","team":"Bengals","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":491},{"name":"Ryan Kukkonen","team":"Whiskey Dekes","GP":4,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":492},{"name":"Brad Guergis","team":"Goal Diggers","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":493},{"name":"Brett Legault","team":"Ontario Vipers","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":494},{"name":"Corey Main","team":"Mighty Drunks","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":495},{"name":"Daunte Pisano","team":"Goonies","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":496},{"name":"Jake Cichon","team":"Chiefs","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":497},{"name":"Justin StOnge","team":"Royals","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":498},{"name":"Kj Schulz","team":"Chiefs","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":499},{"name":"Liam Boyd","team":"Busch Leaguers","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":500},{"name":"Mackenzie James","team":"Bukk Hockey","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":501},{"name":"Maguire Kant","team":"Goonies","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":502},{"name":"Matthew Barr","team":"Rangers","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":503},{"name":"Paul Todd","team":"Tigers","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":504},{"name":"Riley Davies","team":"Rangers","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":505},{"name":"Robert Perri","team":"Dangle Berries","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":506},{"name":"Ryan Shellhorn","team":"Canadian Club","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":507},{"name":"Scott Braithwaite","team":"Chiefs","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":508},{"name":"Scott Enwright","team":"Legends","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":509},{"name":"Scott Wilhelm","team":"9th Liners","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":510},{"name":"Sean Rootham","team":"Bukk Hockey","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":511},{"name":"Vincent Mucci","team":"Hellfish","GP":5,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":512},{"name":"Allan Sage","team":"Bengals","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":513},{"name":"Aric Clench","team":"9th Liners","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":514},{"name":"Connor Towns","team":"Precision Markings","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":515},{"name":"Dalton Koopmans","team":"Trash Pandas","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":516},{"name":"Greg Arnone","team":"Lager Lineup","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":517},{"name":"Hayden Shields","team":"AM Lumber","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":518},{"name":"Jake Cichon","team":"Healthy Scratches","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":519},{"name":"Joel Petersen","team":"Royals","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":520},{"name":"Jordan Scaini","team":"Legends","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":521},{"name":"Liam Broe","team":"Goal Diggers","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":522},{"name":"Liam Crawford","team":"Whiskey Dekes","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":523},{"name":"Matthew Lacasse","team":"Chiefs","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":524},{"name":"Nathan Mclean","team":"Bengals","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":525},{"name":"Nicholas Struck","team":"Bukk Hockey","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C3","rank_pts":526},{"name":"Nick Graham","team":"Royals","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":527},{"name":"Omeed Horne","team":"Goonies","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":528},{"name":"Owen Van Delen","team":"Ontario Vipers","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":529},{"name":"Peter Sponagle","team":"Wingmen","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":530},{"name":"Richard Frances","team":"Parking Lot Kings","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":531},{"name":"Rick Sowman","team":"Bengals","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"D","rank_pts":532},{"name":"Trevor Wong","team":"Goal Diggers","GP":6,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C1","rank_pts":533},{"name":"Adam Hutchinson","team":"Swamp Donkeys","GP":7,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":534},{"name":"Ian Duffin","team":"Bandits","GP":7,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":535},{"name":"Robbie McCue","team":"Trash Pandas","GP":7,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"C2","rank_pts":536},{"name":"Skyler Thomson","team":"Dusty Dimes","GP":7,"G":0,"A":0,"PTS":0,"PPG":0.0,"GPG":0.0,"APG":0.0,"tier":"B","rank_pts":537}],"goalies":[{"name":"Kyle Parker","team":"Busch Leaguers","GP":0,"GA":0,"GAA":0.0,"SO":0,"tier":"C1"},{"name":"Will Cushnaghan","team":"Hellfish","GP":0,"GA":0,"GAA":0.0,"SO":0,"tier":"C3"},{"name":"Kris Upton","team":"Mighty Drunks","GP":1,"GA":0,"GAA":0.0,"SO":0,"tier":"C1"},{"name":"Liam Boyd","team":"Busch Leaguers","GP":5,"GA":4,"GAA":0.8,"SO":2,"tier":"C1"},{"name":"Jake Cichon","team":"Healthy Scratches","GP":6,"GA":7,"GAA":1.17,"SO":2,"tier":"B"},{"name":"Nicholas Struck","team":"Bukk Hockey","GP":6,"GA":8,"GAA":1.33,"SO":1,"tier":"C3"},{"name":"Bill Dunlop","team":"Pinestone","GP":2,"GA":3,"GAA":1.5,"SO":0,"tier":"C2"},{"name":"Mike Bressor","team":"Pinestone","GP":1,"GA":2,"GAA":2.0,"SO":0,"tier":"C2"},{"name":"Connor Towns","team":"Precision Markings","GP":6,"GA":12,"GAA":2.0,"SO":1,"tier":"B"},{"name":"Robert Perri","team":"Dangle Berries","GP":5,"GA":11,"GAA":2.2,"SO":0,"tier":"C1"},{"name":"Peter Sponagle","team":"Wingmen","GP":6,"GA":14,"GAA":2.33,"SO":1,"tier":"C2"},{"name":"Skyler Thomson","team":"Dusty Dimes","GP":7,"GA":17,"GAA":2.43,"SO":0,"tier":"B"},{"name":"Ian Duffin","team":"Bandits","GP":7,"GA":17,"GAA":2.43,"SO":1,"tier":"B"},{"name":"Greg Arnone","team":"Lager Lineup","GP":6,"GA":15,"GAA":2.5,"SO":0,"tier":"C1"},{"name":"Hayden Shields","team":"AM Lumber","GP":6,"GA":15,"GAA":2.5,"SO":0,"tier":"C3"},{"name":"Quinn Big Canoe","team":"Banging Beavers","GP":4,"GA":11,"GAA":2.75,"SO":1,"tier":"C1"},{"name":"Richard Frances","team":"Parking Lot Kings","GP":6,"GA":17,"GAA":2.83,"SO":1,"tier":"D"},{"name":"Kyle Welsh","team":"Kraken Beers","GP":3,"GA":9,"GAA":3.0,"SO":0,"tier":"C3"},{"name":"Liam Crawford","team":"Whiskey Dekes","GP":6,"GA":19,"GAA":3.17,"SO":0,"tier":"C2"},{"name":"Emmerson McCarthy","team":"You People","GP":6,"GA":19,"GAA":3.17,"SO":0,"tier":"D"},{"name":"Ryan Shellhorn","team":"Canadian Club","GP":5,"GA":16,"GAA":3.2,"SO":1,"tier":"D"},{"name":"Carson Chiasson","team":"Mighty Drunks","GP":4,"GA":13,"GAA":3.25,"SO":0,"tier":"C1"},{"name":"Joel Petersen","team":"Royals","GP":6,"GA":20,"GAA":3.33,"SO":1,"tier":"D"},{"name":"Vincent Mucci","team":"Hellfish","GP":5,"GA":17,"GAA":3.4,"SO":0,"tier":"C3"},{"name":"Maguire Kant","team":"Goonies","GP":5,"GA":18,"GAA":3.6,"SO":0,"tier":"D"},{"name":"Riley Davies","team":"Rangers","GP":5,"GA":18,"GAA":3.6,"SO":1,"tier":"C3"},{"name":"Aric Clench","team":"9th Liners","GP":6,"GA":22,"GAA":3.67,"SO":0,"tier":"D"},{"name":"Darick Sowman","team":"Bengals","GP":4,"GA":15,"GAA":3.75,"SO":0,"tier":"D"},{"name":"Anthony Briand","team":"Dangle Berries","GP":1,"GA":4,"GAA":4.0,"SO":0,"tier":"C1"},{"name":"Paul Todd","team":"Tigers","GP":5,"GA":20,"GAA":4.0,"SO":1,"tier":"D"},{"name":"Adam Hutchinson","team":"Swamp Donkeys","GP":7,"GA":30,"GAA":4.29,"SO":0,"tier":"B"},{"name":"Jake Cichon","team":"Chiefs","GP":5,"GA":22,"GAA":4.4,"SO":0,"tier":"C2"},{"name":"Owen Van Delen","team":"Ontario Vipers","GP":6,"GA":27,"GAA":4.5,"SO":0,"tier":"D"},{"name":"Daniel Charboneau","team":"Mechanics","GP":3,"GA":14,"GAA":4.67,"SO":0,"tier":"C2"},{"name":"Jordan Scaini","team":"Legends","GP":6,"GA":28,"GAA":4.67,"SO":0,"tier":"C3"},{"name":"Liam Broe","team":"Goal Diggers","GP":6,"GA":31,"GAA":5.17,"SO":0,"tier":"C1"},{"name":"Jordan Leamen","team":"Sparks","GP":4,"GA":21,"GAA":5.25,"SO":0,"tier":"B"},{"name":"Robbie McCue","team":"Trash Pandas","GP":7,"GA":39,"GAA":5.57,"SO":0,"tier":"C2"}],"standings":[{"rank":1,"team":"Healthy Scratches","W":6,"L":0,"T":0,"PTS":12,"GF":43,"GA":7,"Diff":36,"GP":6,"tier":"B"},{"rank":2,"team":"Bandits","W":6,"L":1,"T":0,"PTS":12,"GF":34,"GA":15,"Diff":19,"GP":7,"tier":"B"},{"rank":3,"team":"Precision Markings","W":6,"L":1,"T":0,"PTS":12,"GF":28,"GA":14,"Diff":14,"GP":7,"tier":"B"},{"rank":4,"team":"Kraken Beers","W":5,"L":0,"T":1,"PTS":11,"GF":31,"GA":13,"Diff":18,"GP":6,"tier":"C3"},{"rank":5,"team":"Busch Leaguers","W":5,"L":1,"T":0,"PTS":10,"GF":23,"GA":6,"Diff":17,"GP":6,"tier":"C1"},{"rank":6,"team":"Wingmen","W":5,"L":1,"T":0,"PTS":10,"GF":23,"GA":14,"Diff":9,"GP":6,"tier":"C2"},{"rank":7,"team":"Bukk Hockey","W":4,"L":1,"T":1,"PTS":9,"GF":15,"GA":8,"Diff":7,"GP":6,"tier":"C3"},{"rank":8,"team":"Pinestone","W":4,"L":1,"T":1,"PTS":9,"GF":18,"GA":15,"Diff":3,"GP":6,"tier":"C2"},{"rank":9,"team":"You People","W":4,"L":2,"T":0,"PTS":8,"GF":34,"GA":19,"Diff":15,"GP":6,"tier":"D"},{"rank":10,"team":"Mighty Drunks","W":4,"L":2,"T":0,"PTS":8,"GF":23,"GA":18,"Diff":5,"GP":6,"tier":"C1"},{"rank":11,"team":"Parking Lot Kings","W":4,"L":2,"T":0,"PTS":8,"GF":22,"GA":17,"Diff":5,"GP":6,"tier":"D"},{"rank":12,"team":"Swamp Donkeys","W":4,"L":3,"T":0,"PTS":8,"GF":28,"GA":30,"Diff":-2,"GP":7,"tier":"B"},{"rank":13,"team":"Dangle Berries","W":3,"L":2,"T":1,"PTS":7,"GF":23,"GA":15,"Diff":8,"GP":6,"tier":"C1"},{"rank":14,"team":"Canadian Club","W":3,"L":2,"T":1,"PTS":7,"GF":25,"GA":21,"Diff":4,"GP":6,"tier":"D"},{"rank":15,"team":"AM Lumber","W":3,"L":2,"T":1,"PTS":7,"GF":19,"GA":15,"Diff":4,"GP":6,"tier":"C3"},{"rank":16,"team":"Mechanics","W":3,"L":2,"T":1,"PTS":7,"GF":19,"GA":16,"Diff":3,"GP":6,"tier":"C2"},{"rank":17,"team":"Banging Beavers","W":3,"L":2,"T":1,"PTS":7,"GF":22,"GA":23,"Diff":-1,"GP":6,"tier":"C1"},{"rank":18,"team":"Dusty Dimes","W":3,"L":4,"T":0,"PTS":6,"GF":22,"GA":21,"Diff":1,"GP":7,"tier":"B"},{"rank":19,"team":"Royals","W":3,"L":3,"T":0,"PTS":6,"GF":16,"GA":20,"Diff":-4,"GP":6,"tier":"D"},{"rank":20,"team":"Lager Lineup","W":2,"L":3,"T":1,"PTS":5,"GF":20,"GA":15,"Diff":5,"GP":6,"tier":"C1"},{"rank":21,"team":"Rangers","W":2,"L":3,"T":1,"PTS":5,"GF":23,"GA":22,"Diff":1,"GP":6,"tier":"C3"},{"rank":22,"team":"Whiskey Dekes","W":2,"L":3,"T":1,"PTS":5,"GF":18,"GA":19,"Diff":-1,"GP":6,"tier":"C2"},{"rank":23,"team":"Tigers","W":2,"L":4,"T":0,"PTS":4,"GF":18,"GA":23,"Diff":-5,"GP":6,"tier":"D"},{"rank":24,"team":"9th Liners","W":2,"L":4,"T":0,"PTS":4,"GF":16,"GA":22,"Diff":-6,"GP":6,"tier":"D"},{"rank":25,"team":"Goonies","W":2,"L":4,"T":0,"PTS":4,"GF":19,"GA":26,"Diff":-7,"GP":6,"tier":"D"},{"rank":26,"team":"Sparks","W":2,"L":5,"T":0,"PTS":4,"GF":21,"GA":29,"Diff":-8,"GP":7,"tier":"B"},{"rank":27,"team":"Goal Diggers","W":1,"L":4,"T":1,"PTS":3,"GF":16,"GA":31,"Diff":-15,"GP":6,"tier":"C1"},{"rank":28,"team":"Legends","W":1,"L":5,"T":0,"PTS":2,"GF":12,"GA":28,"Diff":-16,"GP":6,"tier":"C3"},{"rank":29,"team":"Ontario Vipers","W":1,"L":5,"T":0,"PTS":2,"GF":8,"GA":32,"Diff":-24,"GP":6,"tier":"D"},{"rank":30,"team":"Hellfish","W":0,"L":5,"T":1,"PTS":1,"GF":10,"GA":22,"Diff":-12,"GP":6,"tier":"C3"},{"rank":31,"team":"Chiefs","W":0,"L":5,"T":1,"PTS":1,"GF":13,"GA":30,"Diff":-17,"GP":6,"tier":"C2"},{"rank":32,"team":"TBD","W":0,"L":0,"T":0,"PTS":0,"GF":0,"GA":0,"Diff":0,"GP":0,"tier":null},{"rank":33,"team":"Bengals","W":0,"L":6,"T":0,"PTS":0,"GF":5,"GA":27,"Diff":-22,"GP":6,"tier":"D"},{"rank":34,"team":"Trash Pandas","W":0,"L":7,"T":0,"PTS":0,"GF":12,"GA":39,"Diff":-27,"GP":7,"tier":"C2"}],"tiers":{"Healthy Scratches":"B","Bandits":"B","Precision Markings":"B","Kraken Beers":"C3","Busch Leaguers":"C1","Wingmen":"C2","Bukk Hockey":"C3","Pinestone":"C2","You People":"D","Mighty Drunks":"C1","Parking Lot Kings":"D","Swamp Donkeys":"B","Dangle Berries":"C1","Canadian Club":"D","AM Lumber":"C3","Mechanics":"C2","Banging Beavers":"C1","Dusty Dimes":"B","Royals":"D","Lager Lineup":"C1","Rangers":"C3","Whiskey Dekes":"C2","Tigers":"D","9th Liners":"D","Goonies":"D","Sparks":"B","Goal Diggers":"C1","Legends":"C3","Ontario Vipers":"D","Hellfish":"C3","Chiefs":"C2","TBD":null,"Bengals":"D","Trash Pandas":"C2"},"schedule":[{"day":"Sun","month":"Oct","date":"18","time":"10:15 PM","location":"IRC - GOLD","home":"Swamp Donkeys","away":"Trash Pandas","home_or_away":"Home","opponent":"Trash Pandas","outcome":"W"},{"day":"Sun","month":"Nov","date":"01","time":"8:15 PM","location":"IRC - GOLD","home":"Swamp Donkeys","away":"Precision Markings","home_or_away":"Home","opponent":"Precision Markings","outcome":"L"},{"day":"Sun","month":"Nov","date":"08","time":"4:00 PM","location":"Thornton Ice","home":"Sparks","away":"Swamp Donkeys","home_or_away":"Away","opponent":"Sparks","outcome":"W"},{"day":"Sun","month":"Nov","date":"15","time":"2:00 PM","location":"Thornton Ice","home":"Bandits","away":"Swamp Donkeys","home_or_away":"Away","opponent":"Bandits","outcome":"L"},{"day":"Sat","month":"Nov","date":"28","time":"2:00 PM","location":"Thornton Ice","home":"Dusty Dimes","away":"Swamp Donkeys","home_or_away":"Away","opponent":"Dusty Dimes","outcome":"W"},{"day":"Sun","month":"Nov","date":"29","time":"5:00 PM","location":"Thornton Ice","home":"Swamp Donkeys","away":"Trash Pandas","home_or_away":"Home","opponent":"Trash Pandas","outcome":"W"},{"day":"Sat","month":"Dec","date":"05","time":"5:00 PM","location":"Thornton Ice","home":"Swamp Donkeys","away":"Precision Markings","home_or_away":"Home","opponent":"Precision Markings","result":{"gf":1,"ga":5,"scorers":[{"name":"Jake Ross","g":1,"a":0},{"name":"Mitchell Clarke","g":0,"a":1}],"source":"manual","combined_games":null,"combined":false},"gf":1,"ga":5,"scorers":[{"name":"Jake Ross","g":1,"a":0},{"name":"Mitchell Clarke","g":0,"a":1}]},{"day":"Sun","month":"Dec","date":"13","time":"9:15 PM","location":"IRC - GOLD","home":"Swamp Donkeys","away":"Precision Markings","home_or_away":"Home","opponent":"Precision Markings"},{"day":"Sat","month":"Dec","date":"19","time":"4:00 PM","location":"Thornton Ice","home":"Swamp Donkeys","away":"Healthy Scratches","home_or_away":"Home","opponent":"Healthy Scratches"}]}}};
+var PAGE = 50;
+var state = {
+  tab: 'points',
+  view: 'skaters',
+  sortKey: 'PTS', sortDir: -1,
+  tier: 'ALL',
+  search: '', team: 'ALL',
+  limit: PAGE,
+  gSortKey: 'GAA', gSortDir: 1, gSearch: '',
+  sSortKey: 'rank', sSortDir: 1
+};
+
+function DIV(){ return DATA.divisions['127']; }
+
+var TIERS = ['B','C1','C2','C3','D'];
+function tierPool(arr){
+  if(state.tier === 'ALL') return arr.slice();
+  return arr.filter(function(r){ return r.tier === state.tier; });
+}
+function tierScope(){ return state.tier === 'ALL' ? '' : ' \u00B7 Tier ' + state.tier; }
+function ord(n){
+  var s = ['th','st','nd','rd'], v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
+var SKATER_COLS = [
+  {key:'RK', label:'RK', sortable:false},
+  {key:'name', label:'Player'},
+  {key:'team', label:'Team', cls:'col-team'},
+  {key:'GP', label:'GP'},
+  {key:'G', label:'G'},
+  {key:'A', label:'A'},
+  {key:'PTS', label:'PTS'},
+  {key:'PPG', label:'PPG'},
+  {key:'GPG', label:'G/GP', cls:'col-gpg'},
+  {key:'APG', label:'A/GP', cls:'col-apg'}
+];
+var GOALIE_COLS = [
+  {key:'RK', label:'RK', sortable:false},
+  {key:'name', label:'Goalie'},
+  {key:'team', label:'Team', cls:'col-team'},
+  {key:'GP', label:'GP'},
+  {key:'GA', label:'GA'},
+  {key:'GAA', label:'GAA'},
+  {key:'SO', label:'SO'}
+];
+var STAND_COLS = [
+  {key:'rank', label:'RK'},
+  {key:'team', label:'Team'},
+  {key:'tier', label:'Tier'},
+  {key:'GP', label:'GP'},
+  {key:'W', label:'W'},
+  {key:'L', label:'L'},
+  {key:'T', label:'T'},
+  {key:'PTS', label:'PTS'},
+  {key:'GF', label:'GF'},
+  {key:'GA', label:'GA'},
+  {key:'Diff', label:'DIFF'}
+];
+
+function fmt2(n){ return (typeof n === 'number') ? n.toFixed(2) : n; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function buildHead(theadId, cols, sortKey, sortDir, handler){
+  var tr = document.getElementById(theadId);
+  tr.innerHTML = '';
+  cols.forEach(function(c){
+    var th = document.createElement('th');
+    if(c.cls) th.className = c.cls;
+    if(c.sortable === false){
+      var sp = document.createElement('span');
+      sp.className = 'th-static';
+      sp.textContent = c.label;
+      th.appendChild(sp);
+    } else {
+      var b = document.createElement('button');
+      b.type = 'button';
+      var arrow = '';
+      if(sortKey === c.key) arrow = sortDir === 1 ? ' \u25B2' : ' \u25BC';
+      b.innerHTML = esc(c.label) + (arrow ? '<span class="arr">' + arrow + '</span>' : '');
+      b.setAttribute('aria-label', 'Sort by ' + c.label);
+      b.addEventListener('click', function(){ handler(c.key); });
+      th.appendChild(b);
+    }
+    tr.appendChild(th);
+  });
+}
+
+/* ---------- leader cards ---------- */
+function leaders(){
+  var ps = tierPool(DIV().players);
+  var byPts = ps.slice().sort(function(a,b){ return b.PTS-a.PTS || b.G-a.G || b.A-a.A || a.name.localeCompare(b.name); });
+  var byG = ps.slice().sort(function(a,b){ return b.G-a.G || b.PTS-a.PTS || a.name.localeCompare(b.name); });
+  var maxA = Math.max.apply(null, ps.map(function(p){ return p.A; }));
+  var aLeaders = ps.filter(function(p){ return p.A === maxA; })
+    .sort(function(a,b){ return b.PTS-a.PTS || a.name.localeCompare(b.name); });
+  var ppgPool = ps.filter(function(p){ return p.GP >= 3; });
+  var byPpg = ppgPool.slice().sort(function(a,b){ return b.PPG-a.PPG || b.PTS-a.PTS || a.name.localeCompare(b.name); });
+  var gVals = ps.map(function(p){ return p.G; }).filter(function(v,i,arr){ return arr.indexOf(v) === i; }).sort(function(a,b){ return b-a; });
+  return { pts: byPts[0], g: byG[0], nextG: gVals.length > 1 ? gVals[1] : null, aList: aLeaders, aMax: maxA, ppg: byPpg[0] };
+}
+function renderLeaders(){
+  var L = leaders();
+  var aNames = L.aList.map(function(p){ return esc(p.name); }).join(' &amp; ');
+  var aDetail;
+  if(L.aList.length === 1){
+    aDetail = esc(L.aList[0].team) + ' &middot; ' + L.aList[0].GP + ' GP &middot; ' + L.aList[0].PTS + ' PTS';
+  } else {
+    var first = L.aList[0];
+    var allSame = L.aList.every(function(p){ return p.team === first.team && p.GP === first.GP && p.PTS === first.PTS; });
+    if(allSame){
+      aDetail = esc(first.team) + ' &middot; ' + first.GP + ' GP each &middot; ' + first.PTS + ' PTS each';
+    } else {
+      aDetail = L.aList.map(function(p){ return esc(p.name) + ' &mdash; ' + esc(p.team) + ', ' + p.GP + ' GP, ' + p.PTS + ' PTS'; }).join('; ');
+    }
+  }
+  var sc = tierScope();
+  var cards = [
+    {preset:'PTS', cat:'Points Leader' + sc, val: L.pts.PTS + ' <small>PTS</small>', who: esc(L.pts.name),
+     detail: esc(L.pts.team) + ' &middot; ' + L.pts.GP + ' GP &middot; ' + L.pts.G + ' G, ' + L.pts.A + ' A'},
+    {preset:'G', cat:'Goals Leader' + sc, val: L.g.G + ' <small>G</small>', who: esc(L.g.name),
+     detail: esc(L.g.team) + ' &middot; ' + L.g.GP + ' GP &middot; ' + L.g.PTS + ' PTS' + (L.nextG !== null ? ' &middot; next best is ' + L.nextG : '')},
+    {preset:'A', cat: (L.aList.length > 1 ? 'Assists Leaders' : 'Assists Leader') + sc, val: L.aMax + ' <small>A</small>', who: aNames, detail: aDetail},
+    {preset:'PPG', cat:'Points / Game (min 3 GP)' + sc, val: fmt2(L.ppg.PPG) + ' <small>PPG</small>', who: esc(L.ppg.name),
+     detail: esc(L.ppg.team) + ' &middot; ' + L.ppg.PTS + ' PTS in ' + L.ppg.GP + ' GP'}
+  ];
+  document.getElementById('leaderCards').innerHTML = cards.map(function(c){
+    return '<button class="leader" data-preset="' + c.preset + '" type="button">' +
+      '<p class="cat">' + c.cat + '</p><p class="val">' + c.val + '</p>' +
+      '<p class="who">' + c.who + '</p><p class="detail">' + c.detail + '</p></button>';
+  }).join('');
+  document.querySelectorAll('#leaderCards [data-preset]').forEach(function(b){
+    b.addEventListener('click', function(){ applyPreset(b.getAttribute('data-preset')); });
+  });
+}
+
+/* ---------- team card + schedule ---------- */
+var MONTH_NUM = {Jan:1, Feb:2, Mar:3, Apr:4, May:5, Jun:6, Jul:7, Aug:8, Sep:9, Oct:10, Nov:11, Dec:12};
+function asOfDate(){
+  var p = String(DATA.as_of).split('-');
+  return new Date(+p[0], +p[1] - 1, +p[2]);
+}
+function gameDate(g){
+  var m = MONTH_NUM[g.month] || 1;
+  var y = m >= 10 ? 2026 : 2027;
+  return new Date(y, m - 1, parseInt(g.date, 10));
+}
+function renderTeam(){
+  var dv = DIV();
+  var s = null;
+  dv.standings.forEach(function(r){ if(r.team === 'Swamp Donkeys') s = r; });
+  if(!s) return;
+  document.getElementById('tcRecord').innerHTML =
+    s.W + '&ndash;' + s.L + '&ndash;' + s.T + ' <small>W&ndash;L&ndash;T</small>';
+  document.getElementById('tcPlace').innerHTML =
+    '<b>' + ord(s.rank) + '</b><span>of ' + dv.standings.length + ' teams &middot; Tier B</span>';
+  var stats = [
+    {v: s.PTS, l: 'Points'}, {v: s.GP, l: 'Games'}, {v: s.GF, l: 'Goals for'},
+    {v: s.GA, l: 'Goals against'}, {v: (s.Diff > 0 ? '+' + s.Diff : s.Diff), l: 'Goal diff'}
+  ];
+  document.getElementById('tcStats').innerHTML = stats.map(function(x){
+    return '<div><b>' + x.v + '</b><span>' + x.l + '</span></div>';
+  }).join('');
+  var games = (dv.schedule || []).slice().sort(function(a,b){ return gameDate(a) - gameDate(b); });
+  var today = asOfDate();
+  var next = null;
+  games.forEach(function(g){ if(!next && gameDate(g) > today) next = g; });
+  document.getElementById('tcNext').innerHTML = next ?
+    '<strong>Next game:</strong> ' + esc(next.day) + ', ' + esc(next.month) + ' ' + esc(next.date) +
+    ' &middot; ' + esc(next.time) + ' &middot; ' +
+    (next.home_or_away === 'Home' ? 'vs ' : 'at ') + esc(next.opponent) +
+    ' (' + esc(next.home_or_away) + ') &middot; ' + esc(next.location) :
+    'No more games on the posted schedule.';
+  var leaders = dv.players.filter(function(p){ return p.team === 'Swamp Donkeys'; }).slice(0, 5);
+  document.getElementById('tcLeaders').innerHTML = leaders.map(function(p){
+    return '<li><span class="tl-name">' + esc(p.name) + '</span>' +
+      '<span class="tl-line">' + p.GP + ' GP &middot; ' + p.G + ' G &middot; ' + p.A + ' A &middot; <strong>' + p.PTS + ' PTS</strong></span></li>';
+  }).join('');
+  document.getElementById('schedNote').innerHTML =
+    'Every Swamp Donkeys fixture ESSA has posted. ESSA lists games without scores, so a finished game shows a score only where one is known &mdash; remembered scores for past games, and from here on a score worked out from the change in the team&rsquo;s goals-for and goals-against totals each time ESSA posts new stats (shown as Swamp Donkeys goals first). Where only the result is remembered, the game shows Win or Loss with no score; a game with neither just shows Played. Remember a score from one of these games? Send it to Dale and it&rsquo;ll be added here. Source: ' +
+    '<a href="https://essahockey.com/essahockey1/?c=schedules&a=detail&d=127" target="_blank" rel="noopener">ESSA schedule page</a>.';
+  document.getElementById('schedList').innerHTML = games.map(function(g){
+    var played = gameDate(g) <= today;
+    var isNext = next && g === next;
+    var hasScore = played && typeof g.gf === 'number' && typeof g.ga === 'number';
+    var status, statusCls = '';
+    if(hasScore){
+      if(g.gf > g.ga){ status = 'Win'; statusCls = ' win'; }
+      else if(g.gf < g.ga){ status = 'Loss'; statusCls = ' loss'; }
+      else { status = 'Tie'; statusCls = ' tie'; }
+    } else if(played && g.outcome){
+      if(g.outcome === 'W'){ status = 'Win'; statusCls = ' win'; }
+      else if(g.outcome === 'L'){ status = 'Loss'; statusCls = ' loss'; }
+      else { status = 'Tie'; statusCls = ' tie'; }
+    } else {
+      status = played ? 'Played' : (isNext ? 'Next game' : 'Upcoming');
+      if(isNext) statusCls = ' next';
+    }
+    var scorersHtml = '';
+    if(hasScore && g.scorers && g.scorers.length){
+      scorersHtml = '<div class="g-scorers"><strong>Scoring:</strong> ' + g.scorers.map(function(sc){
+        var bits = [];
+        if(sc.g) bits.push(sc.g + ' G');
+        if(sc.a) bits.push(sc.a + ' A');
+        return esc(sc.name) + (bits.length ? ' (' + bits.join(', ') + ')' : '');
+      }).join(' &middot; ') + '</div>';
+    }
+    return '<li class="' + (isNext ? 'is-next' : '') + '">' +
+      '<div class="g-when"><b>' + esc(g.day) + ', ' + esc(g.month) + ' ' + esc(g.date) + '</b><span>' + esc(g.time) + '</span></div>' +
+      '<div class="g-match"><b>' + (g.home_or_away === 'Home' ? 'vs ' : 'at ') + esc(g.opponent) + '</b><span>' + esc(g.home_or_away) + ' &middot; ' + esc(g.location) + '</span></div>' +
+      (hasScore ? '<span class="g-score">' + g.gf + ' &ndash; ' + g.ga + '</span>' : '') +
+      '<span class="g-status' + statusCls + '">' + status + '</span>' + scorersHtml + '</li>';
+  }).join('');
+  renderGameLog(s);
+  renderRoster(dv);
+}
+
+/* ---------- game log + full roster (Swamp Donkeys tab) ---------- */
+function scorerLine(sc){
+  var bits = [];
+  if(sc.g) bits.push(sc.g + ' G');
+  if(sc.a) bits.push(sc.a + ' A');
+  return esc(sc.name) + (bits.length ? ' (' + bits.join(', ') + ')' : '');
+}
+function renderGameLog(s){
+  var dv = DIV();
+  var games = (dv.schedule || []).slice().sort(function(a,b){ return gameDate(a) - gameDate(b); });
+  var logged = games.filter(function(g){ return g.scorers && g.scorers.length; });
+  document.getElementById('gameLogNote').innerHTML =
+    'Tracking starts from the stats snapshot of Dec 6, 2026 &mdash; through Nov 29 the team sat at 27 GF and 25 GA. Each time ESSA posts new stats, the change in the team&rsquo;s GF/GA gives the score of the game played in between, and the change in each player&rsquo;s goals and assists says who scored in it. Games already played can&rsquo;t be split out that way &mdash; their scores get added as they&rsquo;re remembered.';
+  var list = document.getElementById('gameLogList');
+  if(!logged.length){
+    list.innerHTML = '<div class="gamelog-empty"><p><strong>No game logged yet.</strong> The first entry appears once ESSA posts stats that include the Dec 5 game against Precision Markings &mdash; that update is what starts the game-by-game record.</p></div>';
+    return;
+  }
+  list.innerHTML = '<div class="table-card"><ul class="sched">' + logged.map(function(g){
+    return '<li>' +
+      '<div class="g-when"><b>' + esc(g.day) + ', ' + esc(g.month) + ' ' + esc(g.date) + '</b><span>' + esc(g.time) + '</span></div>' +
+      '<div class="g-match"><b>' + (g.home_or_away === 'Home' ? 'vs ' : 'at ') + esc(g.opponent) + '</b><span>' +
+      g.scorers.map(scorerLine).join(' &middot; ') + '</span></div>' +
+      (typeof g.gf === 'number' ? '<span class="g-score">' + g.gf + ' &ndash; ' + g.ga + '</span>' : '') + '</li>';
+  }).join('') + '</ul></div>';
+}
+function renderRoster(dv){
+  var rows = dv.players.filter(function(p){ return p.team === 'Swamp Donkeys'; });
+  document.getElementById('rosterNote').textContent =
+    'All ' + rows.length + ' Swamp Donkeys skaters ESSA lists, sorted by points.';
+  document.getElementById('rosterBody').innerHTML = rows.map(function(p, i){
+    return '<tr><td>' + (i + 1) + '</td>' +
+      '<td class="player">' + esc(p.name) + '</td>' +
+      '<td>' + p.GP + '</td><td>' + p.G + '</td><td>' + p.A + '</td>' +
+      '<td class="pts">' + p.PTS + '</td><td>' + fmt2(p.PPG) + '</td></tr>';
+  }).join('');
+}
+
+/* ---------- skaters ---------- */
+function skaterRows(){
+  var rows = tierPool(DIV().players);
+  if(state.team !== 'ALL') rows = rows.filter(function(p){ return p.team === state.team; });
+  var q = state.search.trim().toLowerCase();
+  if(q) rows = rows.filter(function(p){ return p.name.toLowerCase().indexOf(q) !== -1; });
+  var k = state.sortKey, d = state.sortDir;
+  rows.sort(function(a,b){
+    var va = a[k], vb = b[k];
+    if(typeof va === 'string'){ var c = va.localeCompare(vb); if(c) return c*d; }
+    else if(va !== vb) return (va - vb) * d;
+    if(b.PTS !== a.PTS) return b.PTS - a.PTS;
+    if(b.G !== a.G) return b.G - a.G;
+    if(b.A !== a.A) return b.A - a.A;
+    return a.name.localeCompare(b.name);
+  });
+  return rows;
+}
+function renderSkaters(){
+  buildHead('skaterHead', SKATER_COLS, state.sortKey, state.sortDir, function(key){
+    if(state.sortKey === key){ state.sortDir *= -1; }
+    else { state.sortKey = key; state.sortDir = (key === 'name' || key === 'team') ? 1 : -1; }
+    state.limit = PAGE;
+    syncPresets();
+    renderSkaters();
+  });
+  var rows = skaterRows();
+  var shown = rows.slice(0, state.limit);
+  var body = document.getElementById('skaterBody');
+  if(!shown.length){
+    body.innerHTML = '<tr class="empty-row"><td colspan="10">No players match that search. Try a different name or clear the team filter.</td></tr>';
+  } else {
+    body.innerHTML = shown.map(function(p, i){
+      return '<tr class="' + (p.team === 'Swamp Donkeys' ? 'is-swamp' : '') + '">' +
+        '<td>' + (i+1) + '</td>' +
+        '<td class="player">' + esc(p.name) + '<span class="team-sub">' + esc(p.team) + (p.tier ? ' &middot; Tier ' + esc(p.tier) : '') + '</span></td>' +
+        '<td class="team col-team">' + esc(p.team) + (p.tier ? '<span class="tier-tag">' + esc(p.tier) + '</span>' : '') + '</td>' +
+        '<td>' + p.GP + '</td><td>' + p.G + '</td><td>' + p.A + '</td>' +
+        '<td class="pts">' + p.PTS + '</td>' +
+        '<td>' + fmt2(p.PPG) + '</td>' +
+        '<td class="col-gpg">' + fmt2(p.GPG) + '</td>' +
+        '<td class="col-apg">' + fmt2(p.APG) + '</td></tr>';
+    }).join('');
+  }
+  document.getElementById('countLine').innerHTML = 'Showing <strong>' + shown.length + '</strong> of <strong>' + rows.length + '</strong> ' +
+    'skaters in ' + esc(DIV().division) +
+    (state.team !== 'ALL' ? ' &middot; ' + esc(state.team) : '') +
+    (state.tier !== 'ALL' ? ' &middot; Tier ' + esc(state.tier) : '') +
+    ' &middot; sorted by <strong>' + esc(sortLabel(state.sortKey)) + '</strong>';
+  var more = document.getElementById('skaterMore');
+  more.innerHTML = '';
+  if(rows.length > state.limit){
+    var b1 = document.createElement('button'); b1.type='button'; b1.className='primary';
+    b1.textContent = 'Show 50 more (' + (rows.length - state.limit) + ' left)';
+    b1.addEventListener('click', function(){ state.limit += PAGE; renderSkaters(); });
+    var b2 = document.createElement('button'); b2.type='button';
+    b2.textContent = 'Show all ' + rows.length;
+    b2.addEventListener('click', function(){ state.limit = rows.length; renderSkaters(); });
+    more.appendChild(b1); more.appendChild(b2);
+  }
+}
+function sortLabel(k){
+  var map = {PTS:'Points', G:'Goals', A:'Assists', PPG:'Points per game', GP:'Games played', name:'Player name', team:'Team', GPG:'Goals per game', APG:'Assists per game'};
+  return map[k] || k;
+}
+function syncPresets(){
+  document.querySelectorAll('.presets [data-preset]').forEach(function(b){
+    b.setAttribute('aria-pressed', (state.sortKey === b.getAttribute('data-preset') && state.sortDir === -1) ? 'true' : 'false');
+  });
+}
+function applyPreset(key){
+  state.sortKey = key; state.sortDir = -1; state.limit = PAGE;
+  if(state.view === 'goalies' || state.view === 'standings') setView('skaters');
+  syncPresets(); renderSkaters();
+  document.getElementById('view-skaters').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---------- goalies ---------- */
+function goalieRows(){
+  var rows = tierPool(DIV().goalies);
+  var q = state.gSearch.trim().toLowerCase();
+  if(q) rows = rows.filter(function(g){ return g.name.toLowerCase().indexOf(q) !== -1; });
+  var k = state.gSortKey, d = state.gSortDir;
+  rows.sort(function(a,b){
+    if(k === 'GAA'){
+      var az = a.GP === 0, bz = b.GP === 0;
+      if(az !== bz) return az ? 1 : -1;
+    }
+    var va = a[k], vb = b[k];
+    if(typeof va === 'string'){ var c = va.localeCompare(vb); if(c) return c*d; }
+    else if(va !== vb) return (va - vb) * d;
+    if(b.GP !== a.GP) return b.GP - a.GP;
+    return a.name.localeCompare(b.name);
+  });
+  return rows;
+}
+function renderGoalies(){
+  buildHead('goalieHead', GOALIE_COLS, state.gSortKey, state.gSortDir, function(key){
+    if(state.gSortKey === key){ state.gSortDir *= -1; }
+    else { state.gSortKey = key; state.gSortDir = (key === 'name' || key === 'team') ? 1 : (key === 'GAA' ? 1 : -1); }
+    renderGoalies();
+  });
+  var note = 'Sorted by goals-against average. Goalies with no games played sit at the bottom.';
+  var swampG = null;
+  tierPool(DIV().goalies).forEach(function(g){ if(g.team === 'Swamp Donkeys') swampG = g; });
+  if(swampG) note += ' Swamp Donkeys goalie ' + swampG.name + ': ' + swampG.GP + ' GP, ' + swampG.GA + ' GA, ' + fmt2(swampG.GAA) + ' GAA, ' + swampG.SO + ' shutouts.';
+  document.getElementById('goalieNote').textContent = note;
+  var rows = goalieRows();
+  var body = document.getElementById('goalieBody');
+  if(!rows.length){
+    body.innerHTML = '<tr class="empty-row"><td colspan="7">No goalies match that search.</td></tr>';
+  } else {
+    body.innerHTML = rows.map(function(g, i){
+      return '<tr class="' + (g.team === 'Swamp Donkeys' ? 'is-swamp' : '') + '">' +
+        '<td>' + (i+1) + '</td>' +
+        '<td class="player">' + esc(g.name) + '<span class="team-sub">' + esc(g.team) + (g.tier ? ' &middot; Tier ' + esc(g.tier) : '') + '</span></td>' +
+        '<td class="team col-team">' + esc(g.team) + (g.tier ? '<span class="tier-tag">' + esc(g.tier) + '</span>' : '') + '</td>' +
+        '<td>' + g.GP + '</td><td>' + g.GA + '</td>' +
+        '<td class="pts">' + fmt2(g.GAA) + '</td><td>' + g.SO + '</td></tr>';
+    }).join('');
+  }
+  document.getElementById('goalieCount').innerHTML = 'Showing <strong>' + rows.length + '</strong> of <strong>' + tierPool(DIV().goalies).length + '</strong> goalies in ' + esc(DIV().division) + (state.tier !== 'ALL' ? ' &middot; Tier ' + esc(state.tier) : '');
+}
+
+/* ---------- standings ---------- */
+function renderStandings(){
+  buildHead('standHead', STAND_COLS, state.sSortKey, state.sSortDir, function(key){
+    if(state.sSortKey === key){ state.sSortDir *= -1; }
+    else { state.sSortKey = key; state.sSortDir = (key === 'team' || key === 'rank') ? 1 : -1; }
+    renderStandings();
+  });
+  var byRank = tierPool(DIV().standings).sort(function(a,b){ return a.rank - b.rank; });
+  var top = byRank[0];
+  var note = esc(top.team) + ' lead ' + (state.tier === 'ALL' ? 'the division' : 'Tier ' + esc(state.tier)) + ' at ' + top.W + '&ndash;' + top.L + '&ndash;' + top.T + ' (' + top.PTS + ' PTS).';
+  var swIdx = -1, swRow = null;
+  byRank.forEach(function(s, i){ if(s.team === 'Swamp Donkeys'){ swIdx = i; swRow = s; } });
+  if(swRow) note += ' The Swamp Donkeys sit ' + ord(swIdx + 1) + ' in this view at ' + swRow.W + '&ndash;' + swRow.L + '&ndash;' + swRow.T + ' &mdash; ' + swRow.PTS + ' PTS, ' + swRow.GF + ' GF, ' + swRow.GA + ' GA, ' + (swRow.Diff > 0 ? '+' + swRow.Diff : swRow.Diff) + ' through ' + swRow.GP + ' games.';
+  document.getElementById('standNote').innerHTML = note;
+  var rows = tierPool(DIV().standings);
+  var k = state.sSortKey, d = state.sSortDir;
+  rows.sort(function(a,b){
+    var va = a[k], vb = b[k];
+    if(typeof va === 'string'){ var c = va.localeCompare(vb); if(c) return c*d; return a.rank - b.rank; }
+    if(va !== vb) return (va - vb) * d;
+    return a.rank - b.rank;
+  });
+  document.getElementById('standBody').innerHTML = rows.map(function(s){
+    var diff = s.Diff > 0 ? '<span class="diff-pos">+' + s.Diff + '</span>' : (s.Diff < 0 ? '<span class="diff-neg">' + s.Diff + '</span>' : '0');
+    var swamp = s.team === 'Swamp Donkeys';
+    return '<tr class="' + (swamp ? 'is-team' : '') + '">' +
+      '<td>' + s.rank + '</td>' +
+      '<td class="player">' + esc(s.team) + '</td>' +
+      '<td>' + (s.tier ? esc(s.tier) : '&mdash;') + '</td>' +
+      '<td>' + s.GP + '</td><td>' + s.W + '</td><td>' + s.L + '</td><td>' + s.T + '</td>' +
+      '<td class="pts">' + s.PTS + '</td><td>' + s.GF + '</td><td>' + s.GA + '</td><td>' + diff + '</td></tr>';
+  }).join('');
+}
+
+/* ---------- B division results ---------- */
+var B_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var B_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function bDateLabel(iso){
+  var p = String(iso).split('-');
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return B_DAYS[d.getDay()] + ', ' + B_MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+}
+function bScorerText(list){
+  if(!list || !list.length) return 'scorers not recorded';
+  return list.map(scorerLine).join(' &middot; ');
+}
+function renderBResults(){
+  document.getElementById('bNote').innerHTML =
+    'Every game involving a B-tier team &mdash; Healthy Scratches, Bandits, Precision Markings, Swamp Donkeys, Dusty Dimes and Sparks &mdash; with a known score, most recent first. ESSA publishes no per-game scores, so a score here comes from only two places: a score remembered from the game itself, or one inferred going forward &mdash; when ESSA posts new stats, each team&rsquo;s change in goals for and against is compared, and a game is only given a score when both teams posted exactly one new game and the two changes mirror each other. Games played before Dec 2026 can&rsquo;t be reconstructed that way, so they aren&rsquo;t listed.';
+  var results = (DATA.b_results || []).slice().sort(function(a,b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+  var list = document.getElementById('bResultsList');
+  if(!results.length){
+    list.innerHTML = '<div class="gamelog-empty"><p><strong>No B results yet</strong> &mdash; the first inferred results appear here once ESSA posts new stats.</p></div>';
+  } else {
+    list.innerHTML = '<div class="table-card"><ul class="b-list">' + results.map(function(r){
+      var homeWin = r.home_goals > r.away_goals, awayWin = r.away_goals > r.home_goals;
+      var tag = r.source === 'manual'
+        ? '<span class="b-tag manual">From memory</span>'
+        : '<span class="b-tag inferred">Inferred from ESSA stats</span>';
+      var homeScore = homeWin ? '<span class="b-win-num">' + r.home_goals + '</span>' : String(r.home_goals);
+      var awayScore = awayWin ? '<span class="b-win-num">' + r.away_goals + '</span>' : String(r.away_goals);
+      return '<li>' +
+        '<div class="b-top">' +
+          '<span class="b-date">' + esc(bDateLabel(r.date)) + '</span>' +
+          '<span class="b-match"><span class="' + (homeWin ? 'b-winner' : '') + '">' + esc(r.home) + '</span> <span class="b-vs">vs</span> <span class="' + (awayWin ? 'b-winner' : '') + '">' + esc(r.away) + '</span></span>' +
+          '<span class="b-score">' + homeScore + ' &ndash; ' + awayScore + '</span>' +
+          tag +
+        '</div>' +
+        '<div class="b-scorers">' +
+          '<span class="b-teamline"><strong>' + esc(r.home) + ':</strong> ' + bScorerText(r.home_scorers) + '</span>' +
+          '<span class="b-teamline"><strong>' + esc(r.away) + ':</strong> ' + bScorerText(r.away_scorers) + '</span>' +
+        '</div>' +
+      '</li>';
+    }).join('') + '</ul></div>';
+  }
+  var combined = DATA.b_combined || [];
+  var csec = document.getElementById('bCombinedSection');
+  if(!combined.length){
+    csec.classList.add('hidden');
+  } else {
+    csec.classList.remove('hidden');
+    document.getElementById('bCombinedList').innerHTML = '<div class="table-card"><ul class="b-list">' + combined.map(function(c){
+      var dates = (c.dates || []).map(bDateLabel).join(' &amp; ');
+      var tag = c.source === 'manual'
+        ? '<span class="b-tag manual">From memory</span>'
+        : '<span class="b-tag inferred">Inferred from ESSA stats</span>';
+      return '<li>' +
+        '<div class="b-top">' +
+          '<span class="b-date">' + esc(c.team) + '</span>' +
+          '<span class="b-match">' + dates + '</span>' +
+          '<span class="b-score">' + c.gf + ' GF &ndash; ' + c.ga + ' GA</span>' +
+          tag +
+        '</div>' +
+        '<div class="b-scorers"><span class="b-teamline">' + bScorerText(c.scorers) + '</span></div>' +
+        '<p class="b-combined-note">Combined total across both games &mdash; not split into individual game scores.</p>' +
+      '</li>';
+    }).join('') + '</ul></div>';
+  }
+}
+
+/* ---------- views ---------- */
+function setTab(t){
+  state.tab = t;
+  document.querySelectorAll('.maintabs [data-tab]').forEach(function(b){
+    b.setAttribute('aria-selected', b.getAttribute('data-tab') === t ? 'true' : 'false');
+  });
+  document.getElementById('tab-points').classList.toggle('hidden', t !== 'points');
+  document.getElementById('tab-swamp').classList.toggle('hidden', t !== 'swamp');
+  document.getElementById('tab-bresults').classList.toggle('hidden', t !== 'bresults');
+  if(t === 'bresults') renderBResults();
+}
+function setView(v){
+  state.view = v;
+  document.querySelectorAll('.views [data-view]').forEach(function(b){
+    b.setAttribute('aria-selected', b.getAttribute('data-view') === v ? 'true' : 'false');
+  });
+  var skaterView = (v === 'skaters');
+  document.getElementById('view-skaters').classList.toggle('hidden', !skaterView);
+  document.getElementById('view-goalies').classList.toggle('hidden', v !== 'goalies');
+  document.getElementById('view-standings').classList.toggle('hidden', v !== 'standings');
+  if(skaterView){ state.limit = PAGE; renderSkaters(); }
+  if(v === 'goalies') renderGoalies();
+  if(v === 'standings') renderStandings();
+}
+
+function populateTeams(){
+  var teams = [];
+  tierPool(DIV().players).forEach(function(p){ if(teams.indexOf(p.team) === -1) teams.push(p.team); });
+  teams.sort();
+  var sel = document.getElementById('teamFilter');
+  sel.innerHTML = '<option value="ALL">All teams (' + teams.length + ')</option>' + teams.map(function(t){
+    return '<option value="' + esc(t) + '">' + esc(t) + '</option>';
+  }).join('');
+  sel.value = 'ALL';
+}
+
+function renderTierNote(){
+  var el = document.getElementById('tierNote');
+  if(state.tier === 'ALL'){
+    el.textContent = 'Every team in Winter Men\u2019s Open Ice \u2014 ' + DIV().standings.length + ' teams, ' + DIV().players.length + ' skaters.';
+    return;
+  }
+  var teams = tierPool(DIV().standings).sort(function(a,b){ return a.rank - b.rank; }).map(function(s){ return s.team; });
+  var skaters = tierPool(DIV().players).length;
+  el.textContent = 'Tier ' + state.tier + ': ' + teams.join(', ') + ' \u2014 ' + teams.length + ' teams, ' + skaters + ' skaters.';
+}
+function setTier(t){
+  state.tier = t;
+  state.team = 'ALL';
+  state.limit = PAGE;
+  document.querySelectorAll('#tierPills [data-tier]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-tier') === t ? 'true' : 'false');
+  });
+  renderTierNote();
+  populateTeams();
+  renderLeaders();
+  renderTeam();
+  renderBResults();
+  setView(state.view);
+}
+
+function renderAll(){
+  var dv = DIV();
+  document.getElementById('footerCounts').textContent =
+    'In ' + dv.division + ': all ' + dv.players.length + ' skater rows, ' + dv.goalies.length + ' goalies and ' + dv.standings.length + ' standings rows, shown exactly as ESSA lists them (source pages checked Dec 9, 2026).';
+  renderTierNote();
+  populateTeams();
+  renderLeaders();
+  renderTeam();
+  renderBResults();
+  setView(state.view);
+}
+
+(function init(){
+  document.querySelectorAll('.maintabs [data-tab]').forEach(function(b){
+    b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+  });
+  document.querySelectorAll('.views [data-view]').forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); });
+  });
+  document.querySelectorAll('.presets [data-preset]').forEach(function(b){
+    b.addEventListener('click', function(){ applyPreset(b.getAttribute('data-preset')); });
+  });
+  document.querySelectorAll('#tierPills [data-tier]').forEach(function(b){
+    b.addEventListener('click', function(){ setTier(b.getAttribute('data-tier')); });
+  });
+  document.getElementById('searchBox').addEventListener('input', function(e){
+    state.search = e.target.value; state.limit = PAGE; renderSkaters();
+  });
+  document.getElementById('teamFilter').addEventListener('change', function(e){
+    state.team = e.target.value; state.limit = PAGE; renderSkaters();
+  });
+  document.getElementById('goalieSearch').addEventListener('input', function(e){
+    state.gSearch = e.target.value; renderGoalies();
+  });
+  syncPresets();
+  renderAll();
+})();
+</script>
+</body>
+</html>
